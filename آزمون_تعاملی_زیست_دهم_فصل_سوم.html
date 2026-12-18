@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>آزمون تعاملی زیست‌شناسی دهم ـ فصل سوم</title>
+<style>
+:root{--ink:#243047;--muted:#667085;--brand:#7c3aed;--soft:#f4efff;--line:#e5e7eb;--good:#15803d;--bad:#b91c1c}
+*{box-sizing:border-box}body{margin:0;background:#f7f7fb;color:var(--ink);font-family:Tahoma,"Vazirmatn",sans-serif;line-height:1.9}
+main{max-width:920px;margin:24px auto;padding:16px}.hero,.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:22px;margin-bottom:16px;box-shadow:0 5px 20px #1f293708}
+h1{font-size:1.55rem;margin:0 0 8px;color:#4c1d95}h2{font-size:1.15rem;margin:0 0 14px;color:#5b21b6}
+.sub{color:var(--muted);font-size:.92rem}.credit{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);font-size:.88rem;color:#475569}
+input[type=text],textarea,select{font:inherit;border:1px solid #cbd5e1;border-radius:10px;padding:9px;background:#fff;max-width:100%}
+input[type=text]{width:min(100%,420px)}textarea{width:100%;min-height:74px}
+.question{padding:14px 0;border-bottom:1px solid var(--line)}.question:last-child{border:0}
+.qtitle{font-weight:bold;margin-bottom:8px}.opts{display:grid;gap:7px}.opts label{display:flex;gap:9px;align-items:flex-start;padding:7px 10px;border-radius:10px;background:#fafafa;cursor:pointer}
+button{font:inherit;border:0;border-radius:11px;padding:10px 18px;cursor:pointer;background:var(--brand);color:white;margin:6px 4px}
+button.secondary{background:#e9e5f5;color:#3b236b}button:disabled{opacity:.5;cursor:not-allowed}
+.actions{display:flex;flex-wrap:wrap;gap:8px}.result{padding:16px;border-radius:14px;background:var(--soft);margin-top:14px}
+.good{color:var(--good);font-weight:bold}.bad{color:var(--bad);font-weight:bold}.hidden{display:none}
+.matchrow{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:center;margin:9px 0}
+.figure{background:#f8fafc;border:1px dashed #94a3b8;border-radius:12px;padding:12px;margin:10px 0}
+.figure svg{width:100%;max-height:210px}
+small{color:var(--muted)}.progress{height:9px;background:#eee;border-radius:20px;overflow:hidden;margin:12px 0}.progress span{display:block;height:100%;width:0;background:#8b5cf6}
+@media(max-width:600px){main{padding:10px;margin:8px auto}.hero,.panel{padding:15px}.matchrow{grid-template-columns:1fr}}
+@media print{body{background:white}.hero,.panel{box-shadow:none}button{display:none}}
+</style>
+</head>
+<body>
+<main>
+<section class="hero">
+<h1>آزمون تعاملی زیست‌شناسی دهم تجربی</h1>
+<div><b>فصل سوم: تبادلات گازی ـ گفتار اول: سازوکار دستگاه تنفس در انسان</b></div>
+<p class="sub">آزمون بر پایه جزوه بارگذاری‌شده طراحی شده است. پاسخ‌ها را ثبت کنید و در پایان گزارش و نمره از ۲۰ را ببینید.</p>
+<label>نام و نام خانوادگی: <input id="student" type="text" placeholder="نام دانش‌آموز"></label>
+<div class="progress"><span id="bar"></span></div>
+<div class="sub">۶ درست/نادرست · ۶ جای خالی · ۶ چهارگزینه‌ای · ۴ تشریحی کوتاه · ۲ پرسش تصویری · ۴ مورد تطبیقی</div>
+<div class="credit">طراحی آموزشی: رویا اصانلو، دبیر منطقه ۴ شهر تهران، عضو گروه زیست‌شناسی شهر تهران</div>
+</section>
+
+<section class="panel" id="tf"><h2>۱) درست یا نادرست؟ <small>(۶ سؤال؛ هر سؤال ۰٫۵ نمره)</small></h2>
+<div id="tfbox"></div></section>
+<section class="panel" id="fill"><h2>۲) جای خالی را کامل کنید <small>(۶ سؤال؛ هر سؤال ۰٫۵ نمره)</small></h2>
+<div id="fillbox"></div></section>
+<section class="panel" id="mc"><h2>۳) چهارگزینه‌ای <small>(۶ سؤال؛ هر سؤال ۱ نمره)</small></h2>
+<div id="mcbox"></div></section>
+<section class="panel" id="short"><h2>۴) پاسخ کوتاه تشریحی <small>(۴ سؤال؛ هر سؤال ۱ نمره)</small></h2>
+<div id="shortbox"></div></section>
+<section class="panel" id="fig"><h2>۵) پرسش‌های مبتنی بر شکل <small>(۲ سؤال؛ هر سؤال ۱ نمره)</small></h2>
+<div class="figure">
+<b>شکل الف ـ مسیر عبور هوا</b>
+<svg viewBox="0 0 720 150" role="img" aria-label="مسیر هوا از بینی تا حبابک">
+<g fill="#ede9fe" stroke="#7c3aed" stroke-width="2">
+<rect x="10" y="45" width="95" height="48" rx="12"/><rect x="130" y="45" width="85" height="48" rx="12"/><rect x="240" y="45" width="75" height="48" rx="12"/><rect x="340" y="45" width="105" height="48" rx="12"/><rect x="470" y="45" width="95" height="48" rx="12"/><rect x="590" y="45" width="115" height="48" rx="12"/>
+</g>
+<g fill="#312e81" font-size="17" text-anchor="middle"><text x="57" y="75">بینی</text><text x="172" y="75">حلق</text><text x="277" y="75">حنجره/نای</text><text x="392" y="75">نایژه‌ها</text><text x="517" y="75">نایژک‌ها</text><text x="647" y="75">حبابک‌ها</text></g>
+<g stroke="#64748b" stroke-width="2" fill="none"><path d="M106 69h22m-7 -6 7 6 -7 6M215 69h25m-7 -6 7 6 -7 6M315 69h25m-7 -6 7 6 -7 6M445 69h25m-7 -6 7 6 -7 6M565 69h25m-7 -6 7 6 -7 6"/></g>
+</svg>
+<small>نمای شماتیک آموزشی؛ ترتیب بخش‌ها را نشان می‌دهد.</small>
+</div>
+<div id="figbox"></div>
+<div class="figure">
+<b>شکل ب ـ تبادل گاز در حبابک</b>
+<svg viewBox="0 0 720 170" role="img" aria-label="حبابک و مویرگ با جهت انتشار اکسیژن و کربن دی اکسید">
+<ellipse cx="245" cy="82" rx="125" ry="62" fill="#fce7f3" stroke="#be185d" stroke-width="3"/>
+<path d="M80 130 Q350 165 640 130" fill="none" stroke="#dc2626" stroke-width="28" stroke-linecap="round"/>
+<path d="M245 28v-22m-8 9 8-9 8 9" stroke="#2563eb" stroke-width="4" fill="none"/>
+<path d="M390 55h90m-12-9 12 9-12 9" stroke="#dc2626" stroke-width="4" fill="none"/>
+<g fill="#334155" font-size="17" text-anchor="middle"><text x="245" y="88">هوای حبابک</text><text x="360" y="158">مویرگ خونی</text><text x="245" y="18">O₂ به خون</text><text x="520" y="48">CO₂ به حبابک</text></g>
+</svg>
+</div>
+<section class="panel"><h2>۶) تطبیق دهید <small>(۴ مورد؛ مجموع ۲ نمره)</small></h2>
+<p class="sub">برای هر ساختار، گزینه درست را از ستون مقابل انتخاب کنید. ترتیب گزینه‌ها به‌صورت تصادفی نمایش داده می‌شود.</p>
+<div id="matchbox"></div></section>
+
+<section class="panel">
+<h2>ثبت و دریافت نتیجه</h2>
+<p class="sub">پس از پاسخ‌گویی به همه بخش‌ها، دکمه محاسبه نمره را بزنید. پرسش‌های تشریحی با بررسی کلیدواژه‌ها نمره‌گذاری اولیه می‌شوند؛ دبیر می‌تواند پاسخ‌های هم‌معنی را بازبینی کند.</p>
+<div class="actions"><button id="submit">محاسبه نمره و نمایش گزارش</button><button class="secondary" onclick="window.print()">چاپ آزمون/گزارش</button><button class="secondary" onclick="location.reload()">شروع دوباره</button></div>
+<div id="report" class="result hidden" aria-live="polite"></div>
+</section>
+</main>
+<script>
+const tf=[
+["نفس کشیدن در بسیاری از جانوران از ویژگی‌های آشکار آن‌هاست.",true],
+["در هوای بازدمی، درصد اکسیژن از هوای دمی بیشتر است.",false],
+["بخش هادی دستگاه تنفس در هدایت، تصفیه، گرم و مرطوب کردن هوا نقش دارد.",true],
+["در نایژک‌ها غضروف وجود دارد و مانع تغییر قطر آن‌ها می‌شود.",false],
+["سورفاکتانت با کاهش اثر کشش سطحی، باز شدن حبابک‌ها را آسان می‌کند.",true],
+["تبادل گازها میان حبابک و خون با انتشار ساده انجام می‌شود.",true]
+];
+const fills=[
+["بخش‌های اصلی دستگاه تنفس از نظر عملکردی شامل بخش هادی و بخش ............... است.","مبادله ای|مبادله‌ای"],
+["در انتهای نای، دو ............... اصلی به وجود می‌آیند.","نایژه"],
+["مخاط مژکدار در ............... مبادله‌ای به پایان می‌رسد.","نایژک"],
+["عامل سطح فعال حبابک‌ها ............... نام دارد.","سورفاکتانت"],
+["حدود ۹۷ درصد اکسیژن خون به هموگلوبین ............... است.","متصل|متصل می‌شود"],
+["بیشترین مقدار کربن دی‌اکسید خون به صورت یون ............... حمل می‌شود.","بیکربنات|بی کربنات"]
+];
+const mc=[
+["کدام گزینه درباره نقش بینی درست است؟",["تولید سورفاکتانت","گرم و مرطوب کردن هوا و به دام انداختن ناخالصی‌ها","تبادل مستقیم گاز با خون","ساخت هموگلوبین"],1],
+["دهانه غضروف‌های C شکل نای به کدام سمت است؟",["به سمت مری","به سمت جلو","به سمت شش چپ","به سمت حبابک"],0],
+["کدام ساختار به علت نداشتن غضروف می‌تواند قطر خود را تنظیم کند؟",["نای","نایژه اصلی","نایژک","حنجره"],2],
+["کدام سلول‌های دیواره حبابک سورفاکتانت ترشح می‌کنند؟",["سلول‌های سنگفرشی نوع اول","سلول‌های نوع دوم","گویچه‌های قرمز","ماکروفاژها"],1],
+["اکسیژن عمدتاً به چه صورتی در خون حمل می‌شود؟",["محلول در پلاسما","به صورت یون بیکربنات","متصل به هموگلوبین","متصل به گلوکز"],2],
+["آنزیم کربنیک انیدراز در تبدیل CO₂ و آب به کدام ماده نقش دارد؟",["کربنیک اسید","هموگلوبین","سورفاکتانت","اکسی‌هموگلوبین"],0]
+];
+const shorts=[
+["دو دلیل برای اهمیت تنفس یاخته‌ای در بدن بنویسید.",["انرژی","atp","مواد غذایی","میتوکندری"]],
+["دو وظیفه بخش هادی دستگاه تنفس را بنویسید.",["هدایت","تصفیه","گرم","مرطوب"]],
+["نقش ماکروفاژهای حبابکی چیست؟",["فاگوسیتوز","بلع","باکتری","ذرات","گرد و غبار"]],
+["چرا سورفاکتانت برای باز ماندن حبابک‌ها اهمیت دارد؟",["کشش سطحی","باز شدن","حبابک","کاهش"]]
+];
+const figs=[
+["با توجه به شکل الف، مسیر هوا پس از حلق و پیش از نایژه‌ها از کدام بخش می‌گذرد؟",["حنجره","نای"]],
+["با توجه به شکل ب، جهت انتشار اکسیژن و کربن دی‌اکسید را مشخص کنید.",["اکسیژن","خون","کربن دی اکسید","حبابک"]]
+];
+const matches=[
+["مژک‌ها","راندن مخاط و ناخالصی‌ها به سمت حلق"],
+["اپی‌گلوت","جلوگیری از ورود غذا به نای"],
+["ماکروفاژ","بلع و نابودی ذرات و میکروب‌ها"],
+["کربنیک انیدراز","تسهیل تشکیل کربنیک اسید از CO₂ و آب"]
+];
+const $=id=>document.getElementById(id);
+function esc(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function render(){
+$("tfbox").innerHTML=tf.map((q,i)=>`<div class="question"><div class="qtitle">${i+1}. ${q[0]}</div><div class="opts"><label><input type="radio" name="tf${i}" value="true"> درست</label><label><input type="radio" name="tf${i}" value="false"> نادرست</label></div></div>`).join("");
+$("fillbox").innerHTML=fills.map((q,i)=>`<div class="question"><div class="qtitle">${i+1}. ${q[0]}</div><input type="text" id="fill${i}" placeholder="پاسخ شما"></div>`).join("");
+$("mcbox").innerHTML=mc.map((q,i)=>`<div class="question"><div class="qtitle">${i+1}. ${q[0]}</div><div class="opts">${q[1].map((o,j)=>`<label><input type="radio" name="mc${i}" value="${j}"> ${"الفبپت"[j]||j+1}) ${o}</label>`).join("")}</div></div>`).join("");
+$("shortbox").innerHTML=shorts.map((q,i)=>`<div class="question"><div class="qtitle">${i+1}. ${q[0]}</div><textarea id="short${i}" placeholder="پاسخ تشریحی شما"></textarea></div>`).join("");
+$("figbox").innerHTML=figs.map((q,i)=>`<div class="question"><div class="qtitle">${i+1}. ${q[0]}</div><input type="text" id="fig${i}" placeholder="پاسخ شما"></div>`).join("");
+let shuffled=[...matches.map(x=>x[1])].sort(()=>Math.random()-.5);
+$("matchbox").innerHTML=matches.map((q,i)=>`<div class="matchrow"><b>${i+1}. ${q[0]}</b><select id="match${i}"><option value="">انتخاب کنید</option>${shuffled.map(a=>`<option value="${esc(a)}">${a}</option>`).join("")}</select></div>`).join("");
+}
+function norm(s){return (s||"").toLowerCase().replace(/[يى]/g,"ی").replace(/[ك]/g,"ک").replace(/[\u064B-\u065Fـ]/g,"").replace(/\s+/g," ").trim();}
+function includesAny(text,words){return words.some(w=>norm(text).includes(norm(w)));}
+function mark(text,words){let count=words.filter(w=>norm(text).includes(norm(w))).length;return count>=Math.min(2,words.length);}
+function radio(name){let x=document.querySelector(`input[name="${name}"]:checked`);return x?x.value:null;}
+render();
+function updateProgress(){let all=document.querySelectorAll("input[type=radio]:checked, input[type=text], textarea, select");let filled=[...all].filter(x=>x.value.trim()).length;let total=6+6+6+4+2+4;$("bar").style.width=Math.min(100,filled/total*100)+"%";}
+document.addEventListener("input",updateProgress);document.addEventListener("change",updateProgress);
+$("submit").onclick=()=>{
+let score=0,details=[];
+tf.forEach((q,i)=>{let a=radio("tf"+i),ok=a!==null&&String(q[1])===a;if(ok)score+=.5;details.push([`درست/نادرست ${i+1}`,ok, q[1]?"درست":"نادرست"]);});
+fills.forEach((q,i)=>{let a=norm($("fill"+i).value),answers=q[1].split("|"),ok=answers.some(x=>a.includes(norm(x)));if(ok)score+=.5;details.push([`جای خالی ${i+1}`,ok,answers[0]]);});
+mc.forEach((q,i)=>{let a=radio("mc"+i),ok=a!==null&&Number(a)===q[2];if(ok)score+=1;details.push([`چهارگزینه‌ای ${i+1}`,ok,q[1][q[2]]]);});
+shorts.forEach((q,i)=>{let a=$("short"+i).value,ok=mark(a,q[1]);if(ok)score+=1;details.push([`تشریحی ${i+1}`,ok,"پاسخ مفهومی؛ کلیدواژه‌ها: "+q[1].join("، ")]);});
+figs.forEach((q,i)=>{let a=$("fig"+i).value,ok=mark(a,q[1]);if(ok)score+=1;details.push([`شکل ${i+1}`,ok,q[1].join(" و ")]);});
+matches.forEach((q,i)=>{let a=$("match"+i).value,ok=a===q[1];if(ok)score+=.5;details.push([`تطبیقی ${i+1}`,ok,q[1]]);});
+score=Math.round(score*100)/100;
+let name=$("student").value.trim()||"دانش‌آموز";
+let pct=Math.round(score/20*100);
+$("report").classList.remove("hidden");
+$("report").innerHTML=`<h2>گزارش آزمون</h2><p><b>نام:</b> ${esc(name)}　 <b>نمره:</b> <strong>${score.toLocaleString("fa-IR")} از ۲۰</strong>　 <b>درصد:</b> ${pct.toLocaleString("fa-IR")}٪</p><p>${score>=18?"عالی؛ تسلط بسیار خوبی نشان داده‌اید.":score>=15?"خوب؛ با مرور چند نکته می‌توانید بهتر شوید.":score>=10?"قابل قبول؛ بخش‌های نیازمند تمرین را مرور کنید.":"نیاز به مرور و تمرین بیشتر دارید."}</p><h3>بازخورد پاسخ‌ها</h3>${details.map(d=>`<div class="question"><span class="${d[1]?"good":"bad"}">${d[1]?"✓ درست":"✗ نیازمند بازبینی"}</span> ـ ${d[0]} <small> | پاسخ/راهنما: ${esc(d[2])}</small></div>`).join("")}<p class="sub">توجه: نمره تشریحی و تصویری بر اساس وجود کلیدواژه‌ها محاسبه شده است؛ پاسخ‌های هم‌معنی را دبیر بازبینی کند.</p>`;
+$("report").scrollIntoView({behavior:"smooth"});
+};
+</script>
+</body></html>

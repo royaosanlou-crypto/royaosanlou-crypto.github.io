@@ -1,0 +1,3033 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="vitals">
+  <title>مأموریت بزرگ سلامت؛ قهرمان زندگی سالم | آزمون تعاملی پایه دوازدهم</title>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Figtree:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Vitals) */
+      --background: #ffffff;
+      --surface-container-low: #f1f7f8;
+      --surface-container: #e3f1f3;
+      --surface-container-high: #d5e9ec;
+
+      /* Text */
+      --on-surface: #1b2b33;
+      --on-surface-variant: #46585f;
+
+      /* Rules */
+      --outline: #7b9198;
+      --outline-variant: #d5e3e5;
+
+      /* Accents */
+      --primary: #0f7c8a;
+      --primary-hover: #0b636f;
+      --on-primary: #ffffff;
+      --primary-container: #e3f1f3;
+      --on-primary-container: #0a5560;
+      --secondary: #1d5e3a;
+      --tertiary: #2e7d4f;
+      --error: #b3261e;
+      --on-error: #ffffff;
+
+      /* Deep navy & soft status fills */
+      --navy-deep: #13293d;
+      --navy-muted: #203b54;
+      --on-navy: #ffffff;
+      --on-navy-subtle: #cce3ea;
+      --ok-bg: #e6f4ec;
+      --ok-border: #8ec9a6;
+      --alert-bg: #fcebea;
+      --alert-border: #e5a39f;
+      --warn-bg: #fdf3e1;
+      --warn-text: #7a4900;
+
+      /* Data series */
+      --data-1: #0f7c8a;
+      --data-2: #2e7d4f;
+      --data-3: #b86e00;
+      --data-4: #5c5fb0;
+      --data-context: #b8c7ca;
+
+      /* Fonts (Persian-first per RTL foundation) */
+      --font-headline: 'Vazirmatn', 'Figtree', system-ui, -apple-system, sans-serif;
+      --font-body: 'Vazirmatn', 'Atkinson Hyperlegible', system-ui, -apple-system, sans-serif;
+      --font-label: 'Vazirmatn', 'Figtree', system-ui, -apple-system, sans-serif;
+
+      /* Shape */
+      --rounded: 0.625rem;
+      --rounded-lg: 0.875rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --top-bar: 6px solid var(--primary);
+      --status-bar-width: 4px;
+      --card-border: 1px solid var(--outline-variant);
+      --card-lift: 0 1px 2px rgb(27 43 51 / 0.05), 0 6px 16px rgb(27 43 51 / 0.05);
+      --focus-ring: 0 0 0 3px rgb(15 124 138 / 0.25);
+
+      /* Semantic tokens */
+      --positive: var(--tertiary);
+      --warning: var(--data-3);
+      --focus: var(--primary);
+
+      /* Type scale (Tool) */
+      --display-size: clamp(1.5rem, 1.25rem + 1.1vw, 2.15rem);
+      --headline-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.45rem);
+      --subhead-size: clamp(1.025rem, 0.96rem + 0.25vw, 1.15rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.8125rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    header { position: static !important; }
+
+    body {
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      color: var(--on-surface);
+      background-color: var(--surface-container-low);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      letter-spacing: 0;
+    }
+
+    .page-shell {
+      border-top: var(--top-bar);
+      min-height: 100vh;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1060px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Header / Masthead */
+    .mission-header {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--card-lift);
+      overflow: hidden;
+    }
+
+    .mission-banner {
+      background: var(--navy-deep);
+      color: var(--on-navy);
+      padding: var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      border-bottom: 3px solid var(--primary);
+    }
+
+    .mission-brand {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+    }
+
+    .brand-icon-wrap {
+      width: 52px;
+      height: 52px;
+      border-radius: var(--rounded);
+      background: var(--primary);
+      color: var(--on-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .mission-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-navy-subtle);
+      margin-bottom: var(--space-xs);
+    }
+
+    .mission-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 800;
+      line-height: 1.25;
+      margin: 0;
+      color: var(--on-navy);
+    }
+
+    .mission-designer {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      background: var(--navy-muted);
+      color: var(--on-navy);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 600;
+      border: 1px solid var(--primary);
+      white-space: nowrap;
+    }
+
+    .mission-slogan-strip {
+      background: var(--background);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .slogan-text {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-weight: 700;
+      color: var(--on-primary-container);
+      margin: 0;
+    }
+
+    .curriculum-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--surface-container);
+      color: var(--on-primary-container);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 600;
+    }
+
+    /* Status accent card (Vitals treatment 1) */
+    .status-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-inline-start: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-lift);
+    }
+    .status-card[data-status="ok"] { border-inline-start-color: var(--tertiary); }
+    .status-card[data-status="alert"] { border-inline-start-color: var(--error); }
+    .status-card[data-status="warn"] { border-inline-start-color: var(--data-3); }
+
+    /* Screen visibility */
+    .screen { display: none; }
+    .screen.active {
+      display: grid;
+      gap: var(--space-lg);
+      animation: fadeSlideIn var(--dur-short) var(--ease-out);
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Overview 3-column grid */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .mini-stat-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-inline-start: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+    }
+    .mini-stat-card[data-status="ok"] { border-inline-start-color: var(--tertiary); }
+
+    .mini-stat-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--rounded);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .mini-stat-card[data-status="ok"] .mini-stat-icon {
+      background: var(--ok-bg);
+      color: var(--secondary);
+    }
+
+    .mini-stat-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      margin: 0 0 var(--space-xs) 0;
+      color: var(--on-surface);
+    }
+    .mini-stat-desc {
+      margin: 0;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Form controls */
+    .section-heading {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 800;
+      margin: 0 0 var(--space-xs) 0;
+      color: var(--on-surface);
+    }
+
+    .section-lede {
+      margin: 0 0 var(--space-lg) 0;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface);
+    }
+
+    .required-mark {
+      color: var(--error);
+    }
+
+    .text-input {
+      width: 100%;
+      min-height: 46px;
+      padding: 0.65rem var(--space-md);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      background: var(--background);
+      color: var(--on-surface);
+      transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .text-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: var(--focus-ring);
+    }
+
+    .text-input[aria-invalid="true"] {
+      border-color: var(--error);
+      background: var(--alert-bg);
+    }
+
+    .field-hint {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .inline-alert {
+      display: none;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--alert-bg);
+      color: var(--error);
+      border: 1px solid var(--alert-border);
+      font-weight: 600;
+      font-size: var(--label-size);
+      margin-bottom: var(--space-md);
+    }
+    .inline-alert.visible { display: flex; }
+
+    /* Buttons */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: 0.65rem var(--space-lg);
+      border-radius: var(--rounded);
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid transparent;
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .btn:active:not(:disabled) { transform: translateY(1px); }
+
+    .btn:disabled {
+      opacity: 0.52;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+
+    .btn-success {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+    .btn-success:hover:not(:disabled) {
+      background: var(--secondary);
+    }
+
+    .btn-secondary {
+      background: var(--background);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container-low);
+    }
+
+    .btn-ghost {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--outline-variant);
+    }
+    .btn-ghost:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+
+    .btn-danger-outline {
+      background: var(--background);
+      color: var(--error);
+      border-color: var(--alert-border);
+    }
+    .btn-danger-outline:hover:not(:disabled) {
+      background: var(--alert-bg);
+    }
+
+    /* Resume panel */
+    .resume-panel {
+      display: none;
+      background: var(--primary-container);
+      border: 1px solid var(--outline-variant);
+      border-inline-start: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .resume-panel.visible {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .resume-info h3 {
+      margin: 0 0 var(--space-xs) 0;
+      font-size: var(--subhead-size);
+      color: var(--on-primary-container);
+    }
+    .resume-info p {
+      margin: 0;
+      font-size: var(--label-size);
+      color: var(--on-surface);
+    }
+
+    /* Reassurance chips */
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--ok-bg);
+      color: var(--secondary);
+      white-space: nowrap;
+    }
+    .chip[data-status="info"] {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .chip[data-status="warn"] {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+    }
+    .chip[data-status="alert"] {
+      background: var(--alert-bg);
+      color: var(--error);
+    }
+    .chip[data-status="navy"] {
+      background: var(--navy-deep);
+      color: var(--on-navy);
+    }
+
+    /* Quiz HUD & Progress */
+    .quiz-hud {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      box-shadow: var(--card-lift);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .hud-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .student-badge {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    .hud-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      background: var(--surface-container);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    /* Question Navigator Map */
+    .q-map-wrap {
+      display: grid;
+      gap: var(--space-sm);
+      padding-top: var(--space-xs);
+      border-top: 1px solid var(--outline-variant);
+    }
+
+    .q-map-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .q-map-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      min-width: 92px;
+    }
+
+    .q-map-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .q-pill {
+      min-width: 40px;
+      min-height: 40px;
+      padding: 0 var(--space-xs);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: var(--label-size);
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .q-pill:hover { background: var(--surface-container-low); }
+    .q-pill.is-active {
+      box-shadow: 0 0 0 2px var(--primary);
+      border-color: var(--primary);
+      background: var(--surface-container);
+      color: var(--on-primary-container);
+    }
+    .q-pill.is-correct {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: var(--secondary);
+    }
+    .q-pill.is-wrong {
+      background: var(--alert-bg);
+      border-color: var(--alert-border);
+      color: var(--error);
+    }
+
+    /* Question Card */
+    .question-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-inline-start: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-lift);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .question-card.animate-swap {
+      animation: fadeSlideIn var(--dur-short) var(--ease-out);
+    }
+
+    .q-meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    .q-chips {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .q-number-label {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--subhead-size);
+      color: var(--navy-deep);
+    }
+
+    .scenario-box {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-inline-start: var(--status-bar-width) solid var(--navy-deep);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      color: var(--on-surface);
+    }
+    .scenario-title {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-weight: 800;
+      font-size: var(--label-size);
+      color: var(--navy-deep);
+      margin-bottom: var(--space-xs);
+    }
+
+    .q-prompt {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      line-height: 1.55;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    /* Interactive Question Types */
+    .options-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .tf-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .option-btn {
+      width: 100%;
+      min-height: 52px;
+      padding: var(--space-md);
+      text-align: right;
+      background: var(--background);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .option-btn:hover:not(:disabled) {
+      background: var(--surface-container-low);
+    }
+    .option-btn.is-selected {
+      background: var(--surface-container);
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px var(--primary);
+      font-weight: 700;
+    }
+    .option-btn.is-correct-answer {
+      background: var(--ok-bg);
+      border-color: var(--tertiary);
+      box-shadow: 0 0 0 2px var(--tertiary);
+      color: var(--secondary);
+      font-weight: 700;
+    }
+    .option-btn.is-wrong-choice {
+      background: var(--alert-bg);
+      border-color: var(--error);
+      box-shadow: 0 0 0 2px var(--error);
+      color: var(--error);
+    }
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-main {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .option-badge {
+      width: 30px;
+      height: 30px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--on-primary-container);
+      font-weight: 800;
+      font-size: var(--label-size);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .option-btn.is-selected .option-badge {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .option-btn.is-correct-answer .option-badge {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+    .option-btn.is-wrong-choice .option-badge {
+      background: var(--error);
+      color: var(--on-error);
+    }
+
+    /* Blank Input */
+    .blank-panel {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    /* Matching (2-column independent) */
+    .matching-instruction {
+      margin: 0 0 var(--space-sm) 0;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      background: var(--surface-container-low);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .matching-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+    }
+
+    .matching-col {
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+    }
+
+    .matching-col-title {
+      font-family: var(--font-label);
+      font-weight: 800;
+      font-size: var(--label-size);
+      color: var(--navy-deep);
+      padding-bottom: var(--space-xs);
+      border-bottom: 2px solid var(--primary);
+    }
+
+    .match-card {
+      width: 100%;
+      min-height: 60px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      text-align: right;
+      cursor: pointer;
+      display: grid;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .match-card:hover:not(:disabled) {
+      background: var(--surface-container-low);
+    }
+    .match-card.is-active-left {
+      background: var(--surface-container);
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px var(--primary);
+    }
+    .match-card.is-paired {
+      background: var(--surface-container-low);
+      border-color: var(--primary);
+    }
+    .match-card.is-right-correct {
+      background: var(--ok-bg);
+      border-color: var(--tertiary);
+    }
+    .match-card.is-right-wrong {
+      background: var(--alert-bg);
+      border-color: var(--error);
+    }
+    .match-card:disabled { cursor: default; }
+
+    .match-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+
+    .match-pair-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded-full);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      width: fit-content;
+    }
+
+    /* Ordering */
+    .order-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .order-item {
+      background: var(--background);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .order-item.is-correct-pos {
+      background: var(--ok-bg);
+      border-color: var(--tertiary);
+    }
+    .order-item.is-wrong-pos {
+      background: var(--alert-bg);
+      border-color: var(--error);
+    }
+
+    .order-content {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .order-rank {
+      width: 32px;
+      height: 32px;
+      border-radius: var(--rounded-full);
+      background: var(--navy-deep);
+      color: var(--on-navy);
+      font-weight: 800;
+      font-size: var(--label-size);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .order-controls {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .icon-btn:hover:not(:disabled) {
+      background: var(--surface-container);
+      color: var(--on-primary-container);
+    }
+    .icon-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    /* Educational Feedback Box */
+    .feedback-box {
+      display: none;
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      border: 1px solid var(--outline-variant);
+      border-inline-start: var(--status-bar-width) solid var(--tertiary);
+      background: var(--ok-bg);
+      color: var(--on-surface);
+      gap: var(--space-xs);
+    }
+    .feedback-box.visible {
+      display: grid;
+      animation: fadeSlideIn var(--dur-short) var(--ease-out);
+    }
+    .feedback-box[data-result="wrong"] {
+      background: var(--alert-bg);
+      border-color: var(--alert-border);
+      border-inline-start-color: var(--error);
+    }
+
+    .feedback-title {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--subhead-size);
+      color: var(--secondary);
+    }
+    .feedback-box[data-result="wrong"] .feedback-title {
+      color: var(--error);
+    }
+
+    .feedback-correct-answer {
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    .feedback-explanation {
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .q-footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+    }
+
+    /* Report Card Styles */
+    .report-hero {
+      background: var(--navy-deep);
+      color: var(--on-navy);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-lg);
+      border-bottom: 4px solid var(--primary);
+    }
+
+    .report-student-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      margin-top: var(--space-sm);
+      font-size: var(--label-size);
+      color: var(--on-navy-subtle);
+    }
+
+    .report-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .kpi-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-inline-start: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      box-shadow: var(--card-lift);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .kpi-card[data-status="ok"] { border-inline-start-color: var(--tertiary); }
+    .kpi-card[data-status="warn"] { border-inline-start-color: var(--data-3); }
+    .kpi-card[data-status="alert"] { border-inline-start-color: var(--error); }
+
+    .kpi-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 800;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.2;
+    }
+    .kpi-caption {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+    }
+    .kpi-card[data-status="alert"] .kpi-caption { color: var(--error); }
+    .kpi-card[data-status="warn"] .kpi-caption { color: var(--warn-text); }
+
+    .chart-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-lift);
+    }
+
+    .chart-wrap {
+      width: 100%;
+      min-height: 240px;
+      margin-top: var(--space-md);
+    }
+
+    .analysis-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .analysis-list {
+      margin: var(--space-sm) 0 0 0;
+      padding-inline-start: var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .encouragement-card {
+      background: var(--primary-container);
+      border: 1px solid var(--outline-variant);
+      border-inline-start: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .review-table-wrap {
+      overflow-x: auto;
+      margin-top: var(--space-md);
+    }
+
+    .review-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: var(--label-size);
+    }
+    .review-table th, .review-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      text-align: right;
+      vertical-align: top;
+    }
+    .review-table th {
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      font-weight: 700;
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      padding: var(--space-md) 0 var(--space-lg);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 720px) {
+      .matching-grid {
+        grid-template-columns: 1fr;
+      }
+      .tf-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-sm);
+        gap: var(--space-md);
+      }
+      .mission-banner, .mission-slogan-strip, .status-card, .question-card, .quiz-hud, .chart-card {
+        padding: var(--space-md);
+      }
+      .q-footer-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .btn-row {
+        width: 100%;
+      }
+      .btn-row .btn {
+        flex: 1 1 auto;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* Print Styles for Report Card */
+    @media print {
+      body {
+        background: var(--background);
+        color: var(--on-surface);
+      }
+      .page-shell {
+        border-top: none;
+      }
+      .page-grid {
+        max-width: 100%;
+        padding: 0;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .mission-header, .status-card, .kpi-card, .chart-card, .encouragement-card {
+        box-shadow: none !important;
+        break-inside: avoid;
+      }
+      .report-hero {
+        background: var(--navy-deep) !important;
+        color: var(--on-navy) !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <div class="page-grid">
+
+      <!-- Masthead Header -->
+      <header class="mission-header">
+        <div class="mission-banner">
+          <div class="mission-brand">
+            <div class="brand-icon-wrap" aria-hidden="true">
+              <i data-lucide="heart-pulse"></i>
+            </div>
+            <div>
+              <div class="mission-kicker">سلامت و بهداشت پایه دوازدهم • آزمون و بازی آموزشی تعاملی</div>
+              <h1 class="mission-title">مأموریت بزرگ سلامت؛ قهرمان زندگی سالم</h1>
+            </div>
+          </div>
+          <div class="mission-designer">
+            <span aria-hidden="true"><i data-lucide="award"></i></span>
+            <span>طراح و مجری: رویا اصانلو</span>
+          </div>
+        </div>
+        <div class="mission-slogan-strip">
+          <p class="slogan-text">
+            <span aria-hidden="true"><i data-lucide="shield-check"></i></span>
+            <span>«سلامت، انتخاب امروز من برای زندگی بهتر فرداست!»</span>
+          </p>
+          <span class="curriculum-pill">
+            <span aria-hidden="true"><i data-lucide="book-open"></i></span>
+            <span>درس ۵ (بهداشت مواد غذایی) و درس ۶ (بیماری‌های غیرواگیر)</span>
+          </span>
+        </div>
+      </header>
+
+      <!-- SCREEN 1: Registration / Onboarding -->
+      <section id="screen-register" class="screen active" aria-labelledby="reg-heading">
+        <div class="card-grid">
+          <div class="mini-stat-card">
+            <div class="mini-stat-icon" aria-hidden="true"><i data-lucide="utensils"></i></div>
+            <div>
+              <h2 class="mini-stat-title">۱۰ مأموریت از درس ۵</h2>
+              <p class="mini-stat-desc">بهداشت و ایمنی مواد غذایی، منطقه خطر دمایی، انواع آلودگی‌ها و برچسب تغذیه</p>
+            </div>
+          </div>
+          <div class="mini-stat-card" data-status="ok">
+            <div class="mini-stat-icon" aria-hidden="true"><i data-lucide="activity"></i></div>
+            <div>
+              <h2 class="mini-stat-title">۱۰ مأموریت از درس ۶</h2>
+              <p class="mini-stat-desc">بیماری‌های غیرواگیر، فشار و چربی خون، سکته مغزی و قلبی، دیابت و پیشگیری</p>
+            </div>
+          </div>
+          <div class="mini-stat-card">
+            <div class="mini-stat-icon" aria-hidden="true"><i data-lucide="clipboard-check"></i></div>
+            <div>
+              <h2 class="mini-stat-title">۶ قالب چالشی و کارنامه</h2>
+              <p class="mini-stat-desc">چهارگزینه‌ای، درست/نادرست، جای خالی، جورکردنی، مرتب‌سازی و سناریومحور (نمره از ۲۰)</p>
+            </div>
+          </div>
+        </div>
+
+        <div id="resume-panel" class="resume-panel">
+          <div class="resume-info">
+            <h3>مأموریت ناتمام یا قبلی شما ذخیره شده است</h3>
+            <p id="resume-summary">اطلاعات ذخیره‌شده آماده ادامه است.</p>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" onclick="resumeSavedSession()">
+              <span aria-hidden="true"><i data-lucide="play"></i></span>
+              <span>ادامه مأموریت ذخیره‌شده</span>
+            </button>
+            <button type="button" class="btn btn-secondary" onclick="clearAndStartFresh()">
+              <span aria-hidden="true"><i data-lucide="rotate-ccw"></i></span>
+              <span>شروع ثبت‌نام جدید</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="status-card">
+          <h2 id="reg-heading" class="section-heading">ثبت‌نام قهرمان سلامت پیش از آغاز مأموریت</h2>
+          <p class="section-lede">
+            پیش از ورود به ۲۰ چالش درس ۵ و ۶، مشخصات خود را وارد کنید تا در پایان مأموریت، کارنامه تفکیکی و قابل چاپ به نام شما صادر شود. پاسخ هر سؤال پس از ثبت قفل شده و توضیح آموزشی آن نمایش داده می‌شود.
+          </p>
+
+          <form id="registration-form" onsubmit="handleRegistrationSubmit(event)" novalidate>
+            <div class="form-grid">
+              <div class="field-group">
+                <label class="field-label" for="input-fullname">
+                  نام و نام خانوادگی <span class="required-mark">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="input-fullname"
+                  class="text-input"
+                  autocomplete="name"
+                  placeholder="مثلاً: زهرا محمدی"
+                  required
+                >
+                <span class="field-hint">در سربرگ کارنامه پایانی ثبت می‌شود.</span>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="input-grade-class">
+                  پایه و کلاس <span class="required-mark">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="input-grade-class"
+                  class="text-input"
+                  placeholder="مثلاً: دوازدهم - تجربی ۲"
+                  required
+                >
+                <span class="field-hint">پایه دوازدهم به همراه نام رشته یا شماره کلاس.</span>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="input-school">
+                  نام مدرسه <span class="required-mark">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="input-school"
+                  class="text-input"
+                  placeholder="مثلاً: دبیرستان فرزانگان"
+                  required
+                >
+                <span class="field-hint">نام کامل آموزشگاه یا دبیرستان.</span>
+              </div>
+            </div>
+
+            <div id="reg-error" class="inline-alert" role="alert">
+              <span aria-hidden="true"><i data-lucide="alert-circle"></i></span>
+              <span id="reg-error-text">لطفاً تمام فیلدهای مشخص‌شده را با دقت تکمیل کنید.</span>
+            </div>
+
+            <div class="btn-row">
+              <button type="submit" class="btn btn-primary">
+                <span>آغاز مأموریت بزرگ سلامت</span>
+                <span aria-hidden="true"><i data-lucide="arrow-left"></i></span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- SCREEN 2: Interactive Quiz -->
+      <section id="screen-quiz" class="screen" aria-label="صفحه آزمون تعاملی">
+        <div class="quiz-hud">
+          <div class="hud-top-row">
+            <div class="student-badge">
+              <span aria-hidden="true"><i data-lucide="user-check"></i></span>
+              <span id="hud-student-info">دانش‌آموز</span>
+            </div>
+            <div class="hud-metrics">
+              <span class="chip" data-status="info" id="hud-progress-chip">۰ از ۲۰ پاسخ‌داده‌شده</span>
+              <span class="chip" id="hud-score-chip">نمره تاکنون: ۰ از ۲۰</span>
+            </div>
+          </div>
+
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0" id="quiz-progress-bar">
+            <div class="progress-fill" id="quiz-progress-fill"></div>
+          </div>
+
+          <div class="q-map-wrap">
+            <div class="q-map-group">
+              <span class="q-map-label">درس ۵ (۱–۱۰):</span>
+              <div class="q-map-pills" id="map-lesson-5"></div>
+            </div>
+            <div class="q-map-group">
+              <span class="q-map-label">درس ۶ (۱۱–۲۰):</span>
+              <div class="q-map-pills" id="map-lesson-6"></div>
+            </div>
+          </div>
+        </div>
+
+        <article id="question-card" class="question-card">
+          <div class="q-meta-bar">
+            <span class="q-number-label" id="q-number-label">سؤال ۱ از ۲۰</span>
+            <div class="q-chips">
+              <span class="chip" data-status="info" id="q-lesson-chip">درس ۵</span>
+              <span class="chip" data-status="navy" id="q-type-chip">چهارگزینه‌ای</span>
+              <span class="chip" id="q-difficulty-chip">سطح: آسان</span>
+              <span class="chip" data-status="info" id="q-lock-chip" style="display:none;">ثبت و قفل شد</span>
+            </div>
+          </div>
+
+          <div id="q-scenario-box" class="scenario-box" style="display:none;">
+            <div class="scenario-title">
+              <span aria-hidden="true"><i data-lucide="stethoscope"></i></span>
+              <span>سناریوی موقعیت واقعی سلامت</span>
+            </div>
+            <div id="q-scenario-text"></div>
+          </div>
+
+          <h2 id="q-prompt" class="q-prompt"></h2>
+
+          <div id="question-interactive-area"></div>
+
+          <div id="q-input-warning" class="inline-alert" role="alert">
+            <span aria-hidden="true"><i data-lucide="alert-circle"></i></span>
+            <span id="q-input-warning-text">پیش از ثبت پاسخ، گزینه یا پاسخ خود را انتخاب و تکمیل کنید.</span>
+          </div>
+
+          <div id="feedback-box" class="feedback-box" aria-live="polite">
+            <div class="feedback-title" id="feedback-title"></div>
+            <div class="feedback-correct-answer" id="feedback-correct-answer"></div>
+            <p class="feedback-explanation" id="feedback-explanation"></p>
+          </div>
+
+          <div class="q-footer-actions">
+            <div class="btn-row">
+              <button type="button" id="btn-submit-answer" class="btn btn-success" onclick="submitCurrentAnswer()">
+                <span aria-hidden="true"><i data-lucide="check-circle-2"></i></span>
+                <span>ثبت پاسخ و دریافت بازخورد</span>
+              </button>
+              <button type="button" id="btn-finish-quiz" class="btn btn-primary" onclick="openReportCard()" style="display:none;">
+                <span aria-hidden="true"><i data-lucide="award"></i></span>
+                <span>مشاهده کارنامه نهایی</span>
+              </button>
+            </div>
+
+            <div class="btn-row">
+              <button type="button" id="btn-prev-q" class="btn btn-ghost" onclick="goToAdjacentQuestion(-1)">
+                <span aria-hidden="true"><i data-lucide="arrow-right"></i></span>
+                <span>سؤال قبلی</span>
+              </button>
+              <button type="button" id="btn-next-q" class="btn btn-secondary" onclick="goToAdjacentQuestion(1)">
+                <span>سؤال بعدی</span>
+                <span aria-hidden="true"><i data-lucide="arrow-left"></i></span>
+              </button>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- SCREEN 3: Final Report Card -->
+      <section id="screen-report" class="screen" aria-label="کارنامه نهایی مأموریت سلامت">
+        <div class="report-hero">
+          <div>
+            <div class="mission-kicker">گزارش رسمی عملکرد آموزشی • طراح و مجری: رویا اصانلو</div>
+            <h2 class="mission-title">کارنامه نهایی مأموریت بزرگ سلامت</h2>
+            <div class="report-student-meta">
+              <span id="rep-fullname">نام: —</span>
+              <span id="rep-class">پایه و کلاس: —</span>
+              <span id="rep-school">مدرسه: —</span>
+              <span id="rep-date">تاریخ: —</span>
+            </div>
+          </div>
+          <div>
+            <span class="chip" id="rep-level-badge">سطح عملکرد</span>
+          </div>
+        </div>
+
+        <div class="report-kpi-grid">
+          <div class="kpi-card" id="kpi-total-card">
+            <span class="kpi-label">نمره کل مأموریت (از ۲۰)</span>
+            <span class="kpi-value" id="rep-total-score">۰ / ۲۰</span>
+            <span class="kpi-caption" id="rep-total-percent">درصد موفقیت: ۰٪</span>
+          </div>
+
+          <div class="kpi-card" id="kpi-l5-card">
+            <span class="kpi-label">درس ۵: بهداشت و ایمنی مواد غذایی</span>
+            <span class="kpi-value" id="rep-l5-score">۰ / ۱۰</span>
+            <span class="kpi-caption" id="rep-l5-caption">عملکرد در مبحث ایمنی غذا</span>
+          </div>
+
+          <div class="kpi-card" id="kpi-l6-card">
+            <span class="kpi-label">درس ۶: بیماری‌های غیرواگیر</span>
+            <span class="kpi-value" id="rep-l6-score">۰ / ۱۰</span>
+            <span class="kpi-caption" id="rep-l6-caption">عملکرد در مبحث پیشگیری</span>
+          </div>
+        </div>
+
+        <div class="chart-card">
+          <h3 class="section-heading">نمودار تراز عملکرد در دروس و سطوح دشواری</h3>
+          <p class="section-lede">باند سبزرنگ بیانگر محدوده هدف تسلط کامل (۷۵٪ تا ۱۰۰٪) در ارزیابی نهایی است.</p>
+          <div id="report-chart-wrap" class="chart-wrap"></div>
+        </div>
+
+        <div class="analysis-grid">
+          <div class="status-card" data-status="ok">
+            <h3 class="mini-stat-title">نقاط قوت شما</h3>
+            <ul id="rep-strengths-list" class="analysis-list"></ul>
+          </div>
+          <div class="status-card" data-status="warn">
+            <h3 class="mini-stat-title">نقاط قابل بهبود و مرور پیشنهادی</h3>
+            <ul id="rep-weaknesses-list" class="analysis-list"></ul>
+          </div>
+        </div>
+
+        <div class="encouragement-card">
+          <div class="feedback-title">
+            <span aria-hidden="true"><i data-lucide="sparkles"></i></span>
+            <span id="rep-encourage-heading">پیام تشویقی مأموریت سلامت</span>
+          </div>
+          <p id="rep-encourage-body" style="margin:0;"></p>
+          <strong style="color:var(--on-primary-container);">«سلامت، انتخاب امروز من برای زندگی بهتر فرداست!»</strong>
+        </div>
+
+        <div class="status-card">
+          <h3 class="mini-stat-title">خلاصه پاسخ‌ها و مرور آموزشی (۲۰ سؤال)</h3>
+          <div class="review-table-wrap">
+            <table class="review-table">
+              <thead>
+                <tr>
+                  <th>ردیف</th>
+                  <th>درس و مبحث</th>
+                  <th>نوع سؤال</th>
+                  <th>وضعیت</th>
+                  <th>پاسخ صحیح</th>
+                </tr>
+              </thead>
+              <tbody id="rep-review-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="btn-row no-print">
+          <button type="button" class="btn btn-primary" onclick="printReportCard()">
+            <span aria-hidden="true"><i data-lucide="printer"></i></span>
+            <span>چاپ کارنامه / ذخیره PDF</span>
+          </button>
+          <button type="button" class="btn btn-secondary" onclick="returnToQuizReview()">
+            <span aria-hidden="true"><i data-lucide="book-open"></i></span>
+            <span>بازگشت و مرور جزئیات سؤالات</span>
+          </button>
+          <button type="button" id="btn-reset-mission" class="btn btn-danger-outline" onclick="handleResetMission(this)">
+            <span aria-hidden="true"><i data-lucide="rotate-ccw"></i></span>
+            <span>شروع مأموریت جدید</span>
+          </button>
+        </div>
+      </section>
+
+      <footer class="footer-note">
+        منبع علمی: کتاب درسی سلامت و بهداشت پایه دوازدهم (دروس ۵ و ۶) و مجموعه سؤالات امتحانات نهایی • طراحی و اجرا: رویا اصانلو
+      </footer>
+
+    </div>
+  </div>
+
+  <api-shim></api-shim>
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <script>
+    /* ======================================================================
+       Offline SVG Fallback Icons (matches Lucide paths for complete offline use)
+       ====================================================================== */
+    const FALLBACK_SVG_PATHS = {
+      'heart-pulse': `<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/>`,
+      'award': `<circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/>`,
+      'shield-check': `<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>`,
+      'book-open': `<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>`,
+      'utensils': `<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>`,
+      'activity': `<path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/>`,
+      'clipboard-check': `<rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/>`,
+      'play': `<polygon points="6 3 20 12 6 21 6 3"/>`,
+      'rotate-ccw': `<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>`,
+      'alert-circle': `<circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/>`,
+      'arrow-left': `<path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>`,
+      'arrow-right': `<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>`,
+      'arrow-up': `<path d="m5 12 7-7 7 7"/><path d="M12 19V5"/>`,
+      'arrow-down': `<path d="M12 5v14"/><path d="m19 12-7 7-7-7"/>`,
+      'user-check': `<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><polyline points="16 11 18 13 22 9"/>`,
+      'stethoscope': `<path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/><path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4"/><circle cx="20" cy="10" r="2"/>`,
+      'check-circle-2': `<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>`,
+      'sparkles': `<path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/>`,
+      'printer': `<path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect width="12" height="8" x="6" y="14" rx="1"/>`,
+      'x-circle': `<circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/>`
+    };
+
+    function renderIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+        return;
+      }
+      const nodes = document.querySelectorAll('[data-lucide]');
+      nodes.forEach(function(el) {
+        const name = el.getAttribute('data-lucide');
+        const paths = FALLBACK_SVG_PATHS[name] || FALLBACK_SVG_PATHS['heart-pulse'];
+        const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        svg.setAttribute('width', '20');
+        svg.setAttribute('height', '20');
+        svg.setAttribute('viewBox', '0 0 24 24');
+        svg.setAttribute('fill', 'none');
+        svg.setAttribute('stroke', 'currentColor');
+        svg.setAttribute('stroke-width', '2');
+        svg.setAttribute('stroke-linecap', 'round');
+        svg.setAttribute('stroke-linejoin', 'round');
+        svg.setAttribute('aria-hidden', 'true');
+        svg.innerHTML = paths;
+        el.replaceWith(svg);
+      });
+    }
+
+    /* ======================================================================
+       Question Bank: 20 Questions (10 from Lesson 5 + 10 from Lesson 6)
+       ====================================================================== */
+    const QUESTIONS = [
+      // --- LESSON 5: بهداشت و ایمنی مواد غذایی (۱ تا ۱۰) ---
+      {
+        id: 1,
+        lesson: 5,
+        topic: `اصول پایه بهداشت مواد غذایی`,
+        type: `mcq`,
+        typeLabel: `چهارگزینه‌ای`,
+        difficulty: `آسان`,
+        prompt: `هدف اصلی از رعایت بهداشت مواد غذایی در تمام مراحل تولید تا مصرف چیست؟`,
+        options: [
+          `تنها افزایش طعم، رنگ و ظاهر جذاب مواد غذایی`,
+          `پیشگیری از فساد و آلودگی غذا و حفظ سلامت مصرف‌کننده`,
+          `کاهش هزینه بسته‌بندی و وزن مواد غذایی در حمل‌ونقل`,
+          `افزایش ماندگاری مواد غذایی بدون نیاز به نگهداری سرد`
+        ],
+        correctIndex: 1,
+        explanation: `بهداشت مواد غذایی مجموعه مراقبت‌هایی است که از مرحله تولید تا نگهداری، پخت و مصرف انجام می‌شود تا از بروز آلودگی‌های میکروبی، شیمیایی و فیزیکی جلوگیری کرده و سلامت انسان حفظ شود.`
+      },
+      {
+        id: 2,
+        lesson: 5,
+        topic: `بهداشت فردی و مراحل آلودگی غذا`,
+        type: `tf`,
+        typeLabel: `درست / نادرست`,
+        difficulty: `آسان`,
+        prompt: `آلودگی مواد غذایی تنها در کارخانه‌های صنعتی رخ می‌دهد و شست‌وشو نکردن دست‌ها پیش از آماده‌سازی غذا در خانه نقش مهمی در مسمومیت غذایی ندارد.`,
+        correctBool: false,
+        explanation: `این گزاره نادرست است. بیشترین موارد آلودگی مواد غذایی در مراحل تهیه، نگهداری و پخت رخ می‌دهد و شستن دست‌ها با آب و صابون پیش از دست زدن به غذا از مهم‌ترین اصول پیشگیری از مسمومیت است.`
+      },
+      {
+        id: 3,
+        lesson: 5,
+        topic: `منطقه خطر دمایی غذا`,
+        type: `blank`,
+        typeLabel: `جای خالی`,
+        difficulty: `آسان`,
+        prompt: `به محدوده دمایی ۴ تا ۶۰ درجه سانتی‌گراد که در آن باکتری‌ها با سرعت بالا در غذا تکثیر می‌شوند، «....................» گفته می‌شود.`,
+        hint: `اصطلاح علمی دوکلمه‌ای یا سه‌کلمه‌ای کتاب درسی را بنویسید (مثال: منطقه ...)`,
+        acceptedAnswers: [`منطقه خطر`, `منطقه خطر دمایی`, `منطقه خطر دما`, `محدوده خطر`, `محدوده خطر دمایی`],
+        displayAnswer: `منطقه خطر (یا منطقه خطر دمایی)`,
+        explanation: `دمای ۴ تا ۶۰ درجه سانتی‌گراد «منطقه خطر» نامیده می‌شود؛ غذاهای پخته و فاسدشدنی نباید بیش از ۲ ساعت در این دما بمانند و باید سریع سرد یا بالای ۶۰ درجه گرم نگه داشته شوند.`
+      },
+      {
+        id: 4,
+        lesson: 5,
+        topic: `دمای ایمن پخت و گرم‌کردن مجدد`,
+        type: `mcq`,
+        typeLabel: `چهارگزینه‌ای`,
+        difficulty: `متوسط`,
+        prompt: `برای از بین رفتن میکروب‌های بیماری‌زا هنگام پخت کامل مرغ و گوشت یا گرم‌کردن مجدد غذای مانده، دمای مرکز غذا حداقل باید به چند درجه سانتی‌گراد برسد؟`,
+        options: [
+          `۳۷ درجه سانتی‌گراد`,
+          `۵۰ درجه سانتی‌گراد`,
+          `۶۰ درجه سانتی‌گراد`,
+          `۷۴ درجه سانتی‌گراد`
+        ],
+        correctIndex: 3,
+        explanation: `دمای حداقل ۷۴ درجه سانتی‌گراد در مرکز غذا (به‌ویژه در گوشت مرغ و غذاهای گرم‌شده مجدد) برای نابود کردن میکروب‌های بیماری‌زا ضروری است.`
+      },
+      {
+        id: 5,
+        lesson: 5,
+        topic: `انواع عوامل آلوده‌کننده غذا`,
+        type: `matching`,
+        typeLabel: `جورکردنی دو ستونه`,
+        difficulty: `متوسط`,
+        prompt: `هر یک از عوامل و مصادیق آلودگی در ستون راست را به نوع آلودگی متناظر آن در ستون چپ (با ترتیب نامرتب) متصل کنید:`,
+        leftItems: [
+          { id: `L1`, text: `باقیمانده سموم کشاورزی و مواد شوینده روی سبزیجات` },
+          { id: `L2`, text: `تکثیر باکتری‌ها و کپک‌ها در غذای مانده در دمای اتاق` },
+          { id: `L3`, text: `وجود خرده‌شیشه، مو یا سنگ‌ریزه در داخل غذا` },
+          { id: `L4`, text: `له‌شدگی و ضربه‌دیدگی پوست میوه‌ها هنگام جابه‌جایی` }
+        ],
+        rightItems: [
+          { id: `R_phys`, label: `ب`, text: `آلودگی فیزیکی` },
+          { id: `R_mech`, label: `د`, text: `آلودگی مکانیکی` },
+          { id: `R_chem`, label: `الف`, text: `آلودگی شیمیایی` },
+          { id: `R_bio`, label: `ج`, text: `آلودگی بیولوژیکی` }
+        ],
+        correctMap: {
+          L1: `R_chem`,
+          L2: `R_bio`,
+          L3: `R_phys`,
+          L4: `R_mech`
+        },
+        explanation: `عوامل آلودگی غذا به چهار دسته تقسیم می‌شوند: شیمیایی (سموم و شوینده‌ها)، بیولوژیکی (باکتری‌ها و قارچ‌ها)، فیزیکی (اجسام خارجی مثل مو و شیشه) و مکانیکی (آسیب و له‌شدگی بافت غذا).`
+      },
+      {
+        id: 6,
+        lesson: 5,
+        topic: `آلودگی متقاطع`,
+        type: `tf`,
+        typeLabel: `درست / نادرست`,
+        difficulty: `متوسط`,
+        prompt: `استفاده از یک تخته برش و چاقوی مشترک برای خرد کردن گوشت مرغ خام و سپس خرد کردن سبزیجات سالاد (بدون شست‌وشوی کامل با آب گرم و شوینده) نمونه بارز «آلودگی متقاطع» است.`,
+        correctBool: true,
+        explanation: `درست است. انتقال میکروب‌ها از غذای خام به غذای آماده مصرف از طریق دست‌ها، چاقو یا تخته برش مشترک «آلودگی متقاطع» نام دارد و با جداسازی وسایل خام و پخته پیشگیری می‌شود.`
+      },
+      {
+        id: 7,
+        lesson: 5,
+        topic: `زنجیره ایمنی آماده‌سازی و نگهداری غذا`,
+        type: `ordering`,
+        typeLabel: `مرتب‌سازی`,
+        difficulty: `متوسط`,
+        prompt: `مراحل زیر را برای یخ‌زدایی، پخت و نگهداری ایمن یک غذای گوشتی منجمد به ترتیب صحیح زمانی (از ۱ تا ۴) مرتب کنید:`,
+        steps: [
+          { id: `s1`, text: `یخ‌زدایی (دیفراست) گوشت منجمد در طبقه پایین یخچال` },
+          { id: `s2`, text: `شست‌وشوی دست‌ها و استفاده از تخته برش مجزا پیش از خرد کردن` },
+          { id: `s3`, text: `پخت کامل غذا تا رسیدن دمای مرکز آن به حداقل ۷۴ درجه سانتی‌گراد` },
+          { id: `s4`, text: `خنک‌کردن سریع باقیمانده غذا و انتقال به یخچال پیش از گذشت ۲ ساعت` }
+        ],
+        initialOrder: [`s3`, `s1`, `s4`, `s2`],
+        correctOrder: [`s1`, `s2`, `s3`, `s4`],
+        explanation: `زنجیره ایمن غذا با یخ‌زدایی در یخچال آغاز می‌شود؛ سپس پیشگیری از آلودگی متقاطع، پخت کامل در دمای ۷۴ درجه و در پایان سردسازی سریع ظرف کمتر از ۲ ساعت انجام می‌گیرد.`
+      },
+      {
+        id: 8,
+        lesson: 5,
+        topic: `نشانگرهای رنگی تغذیه‌ای`,
+        type: `blank`,
+        typeLabel: `جای خالی`,
+        difficulty: `دشوار`,
+        prompt: `در نشانگر رنگی تغذیه‌ای (چراغ راهنمای تغذیه) روی بسته‌بندی مواد غذایی، میزان زیاد و هشداردهنده قند، چربی، اسید چرب ترانس یا نمک با رنگ «....................» نمایش داده می‌شود.`,
+        hint: `نام یکی از سه رنگ چراغ راهنمای تغذیه را بنویسید.`,
+        acceptedAnswers: [`قرمز`, `سرخ`],
+        displayAnswer: `قرمز`,
+        explanation: `در چراغ راهنمای تغذیه، رنگ سبز نشانه میزان کم (مطلوب)، رنگ زرد یا نارنجی نشانه میزان متوسط و رنگ قرمز نشانه میزان زیاد و لزوم احتیاط در مصرف است.`
+      },
+      {
+        id: 9,
+        lesson: 5,
+        topic: `ایمنی کنسروها و تشخیص فساد`,
+        type: `scenario`,
+        typeLabel: `سناریومحور / مفهومی`,
+        difficulty: `دشوار`,
+        scenario: `سارا هنگام آماده‌سازی شام متوجه می‌شود قوطی فلزی کنسرو لوبیا کمی بادکردگی (تورم) دارد، اما تاریخ انقضای آن هنوز به پایان نرسیده است. دوستش پیشنهاد می‌دهد قوطی را ۵ دقیقه بجوشاند و مصرف کند.`,
+        prompt: `علمی‌ترین و ایمن‌ترین تصمیم در این موقعیت کدام است؟`,
+        options: [
+          `چون تاریخ انقضای قوطی هنوز معتبر است، با ۵ دقیقه جوشاندن مصرف آن بی‌خطر می‌شود.`,
+          `قوطی کنسرو بادکرده نشانه فعالیت میکروبی و احتمال تولید سم خطرناک است و باید بدون مصرف دور ریخته شود.`,
+          `کافی است محتویات کنسرو را در ظرف شیشه‌ای ریخته و یک شب در یخچال نگه دارد.`,
+          `اگر بوی نامطبوعی حس نمی‌شود، مصرف آن به‌صورت سرد مشکلی ایجاد نمی‌کند.`
+        ],
+        correctIndex: 1,
+        explanation: `بادکردگی یا نشتی قوطی کنسرو نشانه رشد میکروب‌ها و احتمال تولید سم مرگبار بوتولیسم است که اغلب بو و طعم ندارد؛ کنسرو بادکرده باید فوراً دور ریخته شود (و کنسروهای سالم نیز ۱۵ تا ۲۰ دقیقه پیش از مصرف جوشانده شوند).`
+      },
+      {
+        id: 10,
+        lesson: 5,
+        topic: `عوارض فست‌فودها و تغذیه ناسالم`,
+        type: `scenario`,
+        typeLabel: `سناریومحور / مفهومی`,
+        difficulty: `دشوار`,
+        scenario: `امیر به دلیل مشغله درسی تقریباً ۵ شب در هفته شام خود را به فست‌فودهای آماده، سیب‌زمینی سرخ‌کرده و نوشابه‌های گازدار اختصاص می‌دهد و مصرف میوه و سبزی او بسیار اندک است.`,
+        prompt: `مهم‌ترین پیامد و تهدید تغذیه‌ای این الگوی غذایی چیست؟`,
+        options: [
+          `افزایش بیش از حد فیبر محلول و کاهش ناگهانی توده چربی بدن`,
+          `دریافت زیاد انرژی، چربی اشباع و ترانس، نمک و قند ساده همراه با کمبود فیبر و ریزمغذی‌ها`,
+          `افزایش چشمگیر کلسترول خوب (HDL) و محافظت از دیواره سرخرگ‌ها`,
+          `کاهش خطر ابتلا به دیابت نوع ۲ به دلیل جذب سریع قندها`
+        ],
+        correctIndex: 1,
+        explanation: `غذاهای آماده و نوشابه‌ها سرشار از نمک، قند ساده و چربی‌های اشباع و ترانس هستند و فیبر و ویتامین‌های کمی دارند؛ تداوم این الگو خطر چاقی، پرفشاری خون، دیابت و بیماری‌های قلبی–عروقی را بالا می‌برد.`
+      },
+
+      // --- LESSON 6: بیماری‌های غیرواگیر (۱۱ تا ۲۰) ---
+      {
+        id: 11,
+        lesson: 6,
+        topic: `ویژگی‌های بیماری‌های غیرواگیر`,
+        type: `mcq`,
+        typeLabel: `چهارگزینه‌ای`,
+        difficulty: `آسان`,
+        prompt: `کدام گزینه ویژگی اصلی بیماری‌های غیرواگیر (مانند دیابت، پرفشاری خون و بیماری‌های قلبی–عروقی) را به‌درستی بیان می‌کند؟`,
+        options: [
+          `از طریق هوا یا تماس مستقیم از فردی به فرد دیگر منتقل می‌شوند.`,
+          `به‌صورت ناگهانی در چند ساعت ایجاد شده و همیشه دوره کوتاه دارند.`,
+          `از فردی به فرد دیگر سرایت نمی‌کنند، معمولاً مزمن هستند و در طولانی‌مدت پیشرفت می‌کنند.`,
+          `تنها با مصرف آنتی‌بیوتیک طی یک هفته درمان قطعی می‌شوند.`
+        ],
+        correctIndex: 2,
+        explanation: `بیماری‌های غیرواگیر قابلیت انتقال از فرد به فرد ندارند، اغلب روند مزمن و تدریجی دارند و عوامل سبک زندگی (تغذیه، تحرک، دخانیات و استرس) نقش اصلی را در بروز آن‌ها دارند.`
+      },
+      {
+        id: 12,
+        lesson: 6,
+        topic: `پرفشاری خون (قاتل خاموش)`,
+        type: `tf`,
+        typeLabel: `درست / نادرست`,
+        difficulty: `آسان`,
+        prompt: `فشار خون بالا را «قاتل خاموش» می‌نامند زیرا در بیشتر موارد تا سال‌ها بدون علامت ظاهری است و به‌آرامی به قلب، مغز و کلیه‌ها آسیب می‌رساند.`,
+        correctBool: true,
+        explanation: `درست است. بسیاری از افراد مبتلا به پرفشاری خون هیچ علامت واضحی ندارند و تنها با اندازه‌گیری منظم فشار خون می‌توان پیش از بروز سکته یا آسیب کلیوی آن را شناسایی و کنترل کرد.`
+      },
+      {
+        id: 13,
+        lesson: 6,
+        topic: `محدوده فشار خون طبیعی`,
+        type: `blank`,
+        typeLabel: `جای خالی`,
+        difficulty: `آسان`,
+        prompt: `فشار خون طبیعی در یک فرد بالغ برابر با «....................» روی ۸۰ میلی‌متر جیوه است (عدد را بنویسید).`,
+        hint: `عدد فشار سیستولیک (ماکزیمم) طبیعی را وارد کنید.`,
+        acceptedAnswers: [`120`, `۱۲۰`, `صد و بیست`, `صدوبیست`],
+        displayAnswer: `۱۲۰ (۱۲۰/۸۰ میلی‌متر جیوه)`,
+        explanation: `فشار خون طبیعی حدود ۱۲۰ روی ۸۰ میلی‌متر جیوه است؛ زمانی که فشار خون به ۱۴۰ روی ۹۰ میلی‌متر جیوه یا بالاتر برسد، فرد دچار پرفشاری خون است.`
+      },
+      {
+        id: 14,
+        lesson: 6,
+        topic: `چربی‌های رژیم غذایی و کلسترول خون`,
+        type: `mcq`,
+        typeLabel: `چهارگزینه‌ای`,
+        difficulty: `متوسط`,
+        prompt: `کدام نوع اسید چرب به‌عنوان مضرترین چربی شناخته می‌شود زیرا هم‌زمان کلسترول بد (LDL) را افزایش و کلسترول خوب (HDL) را کاهش می‌دهد؟`,
+        options: [
+          `اسیدهای چرب غیراشباع تک‌پیوندی (مانند روغن زیتون)`,
+          `اسیدهای چرب ترانس (در روغن‌های جامد هیدروژنه و شیرینی‌های صنعتی)`,
+          `اسیدهای چرب امگا ۳ موجود در ماهی‌های چرب`,
+          `چربی‌های طبیعی موجود در مغزهای خام گیاهی`
+        ],
+        correctIndex: 1,
+        explanation: `اسیدهای چرب ترانس بدترین تأثیر را بر چربی‌های خون دارند: هم LDL رسوب‌کننده در رگ را بالا می‌برند و هم HDL محافظ رگ را کاهش می‌دهند.`
+      },
+      {
+        id: 15,
+        lesson: 6,
+        topic: `شاخص‌های چربی خون و قند خون`,
+        type: `matching`,
+        typeLabel: `جورکردنی دو ستونه`,
+        difficulty: `متوسط`,
+        prompt: `هر شاخص یا هورمون در ستون راست را به نقش یا ویژگی دقیق آن در ستون چپ (با ترتیب نامرتب) متصل کنید:`,
+        leftItems: [
+          { id: `M1`, text: `کلسترول خوب (HDL)` },
+          { id: `M2`, text: `کلسترول بد (LDL)` },
+          { id: `M3`, text: `هورمون انسولین` },
+          { id: `M4`, text: `تری‌گلیسرید` }
+        ],
+        rightItems: [
+          { id: `C_ins`, label: `ب`, text: `تنظیم ورود گلوکز از خون به داخل سلول‌ها` },
+          { id: `C_ldl`, label: `د`, text: `رسوب در دیواره رگ‌ها و ایجاد تنگی و تصلب شرایین` },
+          { id: `C_tg`, label: `الف`, text: `افزایش در اثر مصرف زیاد قندهای ساده و نشاسته` },
+          { id: `C_hdl`, label: `ج`, text: `جمع‌آوری کلسترول اضافی از رگ‌ها و انتقال به کبد` }
+        ],
+        correctMap: {
+          M1: `C_hdl`,
+          M2: `C_ldl`,
+          M3: `C_ins`,
+          M4: `C_tg`
+        },
+        explanation: `HDL کلسترول اضافی را از رگ‌ها پاکسازی می‌کند، LDL موجب تشکیل پلاک و آترواسکلروز می‌شود، تری‌گلیسرید با زیاده‌روی در قند و چربی افزایش می‌یابد و انسولین کلید ورود گلوکز به سلول‌هاست.`
+      },
+      {
+        id: 16,
+        lesson: 6,
+        topic: `مصرف مجاز نمک روزانه`,
+        type: `tf`,
+        typeLabel: `درست / نادرست`,
+        difficulty: `متوسط`,
+        prompt: `مقدار مجاز مصرف نمک روزانه برای یک فرد بالغ سالم حداکثر ۵ گرم (حدود یک قاشق چای‌خوری) و برای افراد مبتلا به پرفشاری خون حداکثر ۲ تا ۳ گرم در روز است.`,
+        correctBool: true,
+        explanation: `درست است. رعایت سقف مجاز نمک روزانه (با احتساب نمک پنهان در نان، پنیر و غذاهای آماده) یکی از مؤثرترین راه‌های پیشگیری و کنترل فشار خون بالاست.`
+      },
+      {
+        id: 17,
+        lesson: 6,
+        topic: `زمان طلایی اقدام در سکته مغزی`,
+        type: `blank`,
+        typeLabel: `جای خالی`,
+        difficulty: `متوسط`,
+        prompt: `فاصله زمانی طلایی از شروع علائم سکته مغزی تا انجام اقدام درمانی مؤثر برای جلوگیری از ناتوانی دائمی، «....................» ساعت است.`,
+        hint: `مقدار عددی دقیق کتاب درسی را وارد کنید (مانند ۳/۵ یا سه و نیم).`,
+        acceptedAnswers: [`3.5`, `3/5`, `۳.۵`, `۳/۵`, `سه و نیم`, `سهونیم`],
+        displayAnswer: `۳/۵ ساعت (سه و نیم ساعت)`,
+        explanation: `زمان طلایی در سکته مغزی ۳/۵ ساعت است؛ شناخت فوری علائم و انتقال سریع بیمار با اورژانس ۱۱۵ شانس بهبود بدون عارضه را به‌شدت افزایش می‌دهد.`
+      },
+      {
+        id: 18,
+        lesson: 6,
+        topic: `توالی بروز تصلب شرایین و سکته قلبی`,
+        type: `ordering`,
+        typeLabel: `مرتب‌سازی`,
+        difficulty: `دشوار`,
+        prompt: `مراحل زیر را بر اساس توالی علمی بروز سکته قلبی ناشی از سبک زندگی ناسالم از ابتدا تا نتیجه نهایی (۱ تا ۴) مرتب کنید:`,
+        steps: [
+          { id: `p1`, text: `مصرف طولانی‌مدت چربی‌های اشباع و ترانس همراه با کم‌تحرکی` },
+          { id: `p2`, text: `افزایش LDL خون و رسوب پلاک چربی در دیواره سرخرگ‌های کرونری` },
+          { id: `p3`, text: `تنگ و سخت‌شدن سرخرگ (آترواسکلروز) و کاهش خون‌رسانی به عضله قلب` },
+          { id: `p4`, text: `انسداد کامل سرخرگ کرونری توسط لخته و بروز درد قفسه سینه و سکته قلبی` }
+        ],
+        initialOrder: [`p4`, `p2`, `p1`, `p3`],
+        correctOrder: [`p1`, `p2`, `p3`, `p4`],
+        explanation: `تصلب شرایین (آترواسکلروز) فرآیندی تدریجی است که با تغذیه پرچرب و کم‌تحرکی آغاز می‌شود، با رسوب LDL و تنگی رگ پیشرفت می‌کند و در نهایت با انسداد کامل کرونری به سکته قلبی می‌انجامد.`
+      },
+      {
+        id: 19,
+        lesson: 6,
+        topic: `تفسیر چکاپ فشار و چربی خون`,
+        type: `scenario`,
+        typeLabel: `سناریومحور / مفهومی`,
+        difficulty: `دشوار`,
+        scenario: `در چکاپ سالانه آقای کریمی (۴۸ ساله)، نتایج زیر ثبت شده است: فشار خون ۱۴۵ روی ۹۵ میلی‌متر جیوه، کلسترول LDL بالا و کلسترول HDL پایین.`,
+        prompt: `کدام ارزیابی و راهکار علمی درباره وضعیت ایشان دقیق‌تر است؟`,
+        options: [
+          `فشار خون ایشان کاملاً طبیعی است و فقط باید مصرف روغن زیتون را قطع کند.`,
+          `ایشان در محدوده پرفشاری خون و خطر بالای قلبی–عروقی قرار دارد؛ کاهش نمک و چربی‌های اشباع/ترانس، ورزش منظم و پیگیری پزشکی ضروری است.`,
+          `پایین بودن HDL نشانه سلامت کامل عروق است و نیازی به فعالیت بدنی ندارد.`,
+          `تنها با حذف وعده صبحانه و نوشیدن نوشابه رژیمی ظرف یک هفته درمان قطعی حاصل می‌شود.`
+        ],
+        correctIndex: 1,
+        explanation: `فشار خون ۱۴۰/۹۰ و بالاتر نشانه پرفشاری خون است و هم‌زمانی آن با LDL بالا و HDL پایین خطر سکته قلبی و مغزی را افزایش می‌دهد؛ اصلاح رژیم غذایی، کاهش نمک، ورزش و مشاوره پزشکی ضروری است.`
+      },
+      {
+        id: 20,
+        lesson: 6,
+        topic: `علائم هشدار سکته مغزی و اقدام فوری`,
+        type: `scenario`,
+        typeLabel: `سناریومحور / مفهومی`,
+        difficulty: `دشوار`,
+        scenario: `در یک جمع خانوادگی، مادربزرگ به‌طور ناگهانی دچار افتادگی یک سمت صورت، ناتوانی در بالا نگه داشتن دست راست و بریده‌بریده حرف زدن می‌شود.`,
+        prompt: `در لحظه نخست، مهم‌ترین و علمی‌ترین اقدام اطرافیان چیست؟`,
+        options: [
+          `استراحت دادن به بیمار به مدت چند ساعت در اتاق آرام تا علائم خودبه‌خود برطرف شوند.`,
+          `دادن شربت آب‌قند به بیمار و منتظر ماندن تا صبح روز بعد برای مراجعه به درمانگاه.`,
+          `تماس فوری با اورژانس ۱۱۵ و انتقال سریع به بیمارستان با توجه به زمان طلایی ۳/۵ ساعته سکته مغزی.`,
+          `تغییر برنامه غذایی هفته آینده و اندازه‌گیری وزن بیمار در منزل.`
+        ],
+        correctIndex: 2,
+        explanation: `علائم سه‌گانه «کج‌شدن صورت، ضعف یک دست و اختلال گفتار» هشدار قطعی سکته مغزی هستند. تماس فوری با ۱۱۵ و رساندن بیمار در بازه طلایی ۳/۵ ساعت حیاتی‌ترین اقدام برای نجات جان و پیشگیری از معلولیت است.`
+      }
+    ];
+
+    /* ======================================================================
+       Application State
+       ====================================================================== */
+    const DEFAULT_STATE = {
+      screen: `register`,
+      student: {
+        fullName: ``,
+        gradeClass: ``,
+        school: ``
+      },
+      currentIndex: 0,
+      drafts: {},
+      submissions: {},
+      completedAt: null
+    };
+
+    let appState = cloneObj(DEFAULT_STATE);
+    let activeMatchingLeftId = null;
+
+    function cloneObj(obj) {
+      return JSON.parse(JSON.stringify(obj));
+    }
+
+    function toPersianDigits(val) {
+      const map = [`۰`, `۱`, `۲`, `۳`, `۴`, `۵`, `۶`, `۷`, `۸`, `۹`];
+      return String(val).replace(/\d/g, function(d) { return map[Number(d)]; });
+    }
+
+    function normalizeText(str) {
+      if (!str) return ``;
+      const arDigits = { '۰':'0','۱':'1','۲':'2','۳':'3','۴':'4','۵':'5','۶':'6','۷':'7','۸':'8','۹':'9','٠':'0','١':'1','٢':'2','٣':'3','٤':'4','٥':'5','٦':'6','٧':'7','٨':'8','٩':'9' };
+      let out = String(str).trim()
+        .replace(/[۰-۹٠-٩]/g, function(ch) { return arDigits[ch] || ch; })
+        .replace(/ي/g, `ی`)
+        .replace(/ك/g, `ک`)
+        .replace(/ة/g, `ه`)
+        .replace(/\u200c/g, ` `)
+        .replace(/\s+/g, ` `)
+        .toLowerCase();
+      return out;
+    }
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (e) {
+        // Graceful offline/standalone handling
+      }
+    }
+
+    async function initApp() {
+      try {
+        const saved = window.notebookAppApi ? await window.notebookAppApi.getAppState() : null;
+        if (saved && saved.student && saved.student.fullName) {
+          appState = Object.assign(cloneObj(DEFAULT_STATE), saved);
+          showResumePanel();
+        }
+      } catch (e) {
+        // Ignore if running outside host
+      }
+      renderIcons();
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    function showResumePanel() {
+      const panel = document.getElementById('resume-panel');
+      const summary = document.getElementById('resume-summary');
+      if (!panel || !summary) return;
+      const answeredCount = Object.keys(appState.submissions || {}).length;
+      summary.textContent = `شرکت‌کننده: ${appState.student.fullName} (${appState.student.gradeClass} - ${appState.student.school}) • ${toPersianDigits(answeredCount)} از ۲۰ سؤال ثبت شده است.`;
+      panel.classList.add('visible');
+    }
+
+    function resumeSavedSession() {
+      const answeredCount = Object.keys(appState.submissions || {}).length;
+      if (appState.screen === 'report' || answeredCount === QUESTIONS.length) {
+        openReportCard();
+      } else {
+        switchScreen('quiz');
+        renderQuizShell();
+      }
+    }
+
+    async function clearAndStartFresh() {
+      appState = cloneObj(DEFAULT_STATE);
+      activeMatchingLeftId = null;
+      const panel = document.getElementById('resume-panel');
+      if (panel) panel.classList.remove('visible');
+      const fn = document.getElementById('input-fullname');
+      const gc = document.getElementById('input-grade-class');
+      const sc = document.getElementById('input-school');
+      if (fn) fn.value = ``;
+      if (gc) gc.value = ``;
+      if (sc) sc.value = ``;
+      await persistState();
+    }
+
+    function switchScreen(target) {
+      appState.screen = target;
+      const screens = ['register', 'quiz', 'report'];
+      screens.forEach(function(name) {
+        const el = document.getElementById(`screen-${name}`);
+        if (el) {
+          if (name === target) el.classList.add('active');
+          else el.classList.remove('active');
+        }
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* ======================================================================
+       Registration Handling
+       ====================================================================== */
+    async function handleRegistrationSubmit(event) {
+      event.preventDefault();
+      const fnEl = document.getElementById('input-fullname');
+      const gcEl = document.getElementById('input-grade-class');
+      const scEl = document.getElementById('input-school');
+      const errBox = document.getElementById('reg-error');
+      const errText = document.getElementById('reg-error-text');
+
+      if (!fnEl || !gcEl || !scEl || !errBox || !errText) return;
+
+      const fullName = fnEl.value.trim();
+      const gradeClass = gcEl.value.trim();
+      const school = scEl.value.trim();
+
+      fnEl.setAttribute('aria-invalid', fullName ? 'false' : 'true');
+      gcEl.setAttribute('aria-invalid', gradeClass ? 'false' : 'true');
+      scEl.setAttribute('aria-invalid', school ? 'false' : 'true');
+
+      if (!fullName || !gradeClass || !school) {
+        errText.textContent = `لطفاً نام و نام خانوادگی، پایه و کلاس و نام مدرسه را پیش از شروع مأموریت وارد کنید.`;
+        errBox.classList.add('visible');
+        return;
+      }
+
+      errBox.classList.remove('visible');
+
+      appState = cloneObj(DEFAULT_STATE);
+      appState.student = { fullName: fullName, gradeClass: gradeClass, school: school };
+      appState.screen = `quiz`;
+      initInitialDrafts();
+      await persistState();
+
+      switchScreen('quiz');
+      renderQuizShell();
+    }
+
+    function initInitialDrafts() {
+      QUESTIONS.forEach(function(q) {
+        if (q.type === 'ordering') {
+          appState.drafts[q.id] = q.initialOrder.slice();
+        } else if (q.type === 'matching') {
+          appState.drafts[q.id] = {};
+        }
+      });
+    }
+
+    /* ======================================================================
+       Quiz Rendering & Navigation
+       ====================================================================== */
+    function renderQuizShell() {
+      const infoEl = document.getElementById('hud-student-info');
+      if (infoEl) {
+        infoEl.textContent = `${appState.student.fullName} • ${appState.student.gradeClass} (${appState.student.school})`;
+      }
+      renderHudMetrics();
+      renderQuestionMap();
+      renderCurrentQuestion(false);
+      renderIcons();
+    }
+
+    function getScoreStats() {
+      let total = 0;
+      let lesson5 = 0;
+      let lesson6 = 0;
+      let answered = 0;
+      QUESTIONS.forEach(function(q) {
+        const sub = appState.submissions[q.id];
+        if (sub) {
+          answered += 1;
+          if (sub.isCorrect) {
+            total += 1;
+            if (q.lesson === 5) lesson5 += 1;
+            else lesson6 += 1;
+          }
+        }
+      });
+      return { total: total, lesson5: lesson5, lesson6: lesson6, answered: answered };
+    }
+
+    function renderHudMetrics() {
+      const stats = getScoreStats();
+      const progChip = document.getElementById('hud-progress-chip');
+      const scoreChip = document.getElementById('hud-score-chip');
+      const bar = document.getElementById('quiz-progress-bar');
+      const fill = document.getElementById('quiz-progress-fill');
+
+      if (progChip) progChip.textContent = `${toPersianDigits(stats.answered)} از ۲۰ پاسخ‌داده‌شده`;
+      if (scoreChip) scoreChip.textContent = `نمره تاکنون: ${toPersianDigits(stats.total)} از ۲۰`;
+      if (bar) bar.setAttribute('aria-valuenow', String(stats.answered));
+      if (fill) fill.style.width = `${(stats.answered / QUESTIONS.length) * 100}%`;
+    }
+
+    function renderQuestionMap() {
+      const map5 = document.getElementById('map-lesson-5');
+      const map6 = document.getElementById('map-lesson-6');
+      if (!map5 || !map6) return;
+
+      map5.innerHTML = ``;
+      map6.innerHTML = ``;
+
+      QUESTIONS.forEach(function(q, idx) {
+        const btn = document.createElement('button');
+        btn.type = `button`;
+        btn.className = `q-pill`;
+        btn.textContent = toPersianDigits(idx + 1);
+        btn.setAttribute('aria-label', `رفتن به سؤال ${toPersianDigits(idx + 1)}`);
+
+        const sub = appState.submissions[q.id];
+        if (idx === appState.currentIndex) btn.classList.add('is-active');
+        if (sub) {
+          btn.classList.add(sub.isCorrect ? 'is-correct' : 'is-wrong');
+        }
+        btn.onclick = function() { goToQuestion(idx); };
+
+        if (q.lesson === 5) map5.appendChild(btn);
+        else map6.appendChild(btn);
+      });
+    }
+
+    function goToQuestion(idx) {
+      if (idx < 0 || idx >= QUESTIONS.length) return;
+      appState.currentIndex = idx;
+      activeMatchingLeftId = null;
+      persistState();
+      renderQuestionMap();
+      renderCurrentQuestion(true);
+    }
+
+    function goToAdjacentQuestion(delta) {
+      goToQuestion(appState.currentIndex + delta);
+    }
+
+    function renderCurrentQuestion(animate) {
+      const q = QUESTIONS[appState.currentIndex];
+      const card = document.getElementById('question-card');
+      const numLabel = document.getElementById('q-number-label');
+      const lessonChip = document.getElementById('q-lesson-chip');
+      const typeChip = document.getElementById('q-type-chip');
+      const diffChip = document.getElementById('q-difficulty-chip');
+      const lockChip = document.getElementById('q-lock-chip');
+      const scenarioBox = document.getElementById('q-scenario-box');
+      const scenarioText = document.getElementById('q-scenario-text');
+      const promptEl = document.getElementById('q-prompt');
+      const interactiveArea = document.getElementById('question-interactive-area');
+      const warnBox = document.getElementById('q-input-warning');
+      const submitBtn = document.getElementById('btn-submit-answer');
+      const finishBtn = document.getElementById('btn-finish-quiz');
+      const prevBtn = document.getElementById('btn-prev-q');
+      const nextBtn = document.getElementById('btn-next-q');
+
+      if (!card || !numLabel || !lessonChip || !typeChip || !diffChip || !lockChip || !scenarioBox || !scenarioText || !promptEl || !interactiveArea || !warnBox || !submitBtn || !finishBtn || !prevBtn || !nextBtn) return;
+
+      if (animate) {
+        card.classList.remove('animate-swap');
+        void card.offsetWidth;
+        card.classList.add('animate-swap');
+      }
+
+      warnBox.classList.remove('visible');
+
+      const sub = appState.submissions[q.id];
+      const isLocked = Boolean(sub);
+
+      if (sub) {
+        card.setAttribute('data-status', sub.isCorrect ? 'ok' : 'alert');
+      } else {
+        card.removeAttribute('data-status');
+      }
+
+      numLabel.textContent = `سؤال ${toPersianDigits(appState.currentIndex + 1)} از ۲۰`;
+      lessonChip.textContent = q.lesson === 5 ? `درس ۵: بهداشت مواد غذایی` : `درس ۶: بیماری‌های غیرواگیر`;
+      typeChip.textContent = q.typeLabel;
+      diffChip.textContent = `سطح: ${q.difficulty}`;
+      diffChip.setAttribute('data-status', q.difficulty === 'آسان' ? '' : (q.difficulty === 'متوسط' ? 'warn' : 'alert'));
+      lockChip.style.display = isLocked ? 'inline-flex' : 'none';
+
+      if (q.scenario) {
+        scenarioBox.style.display = 'block';
+        scenarioText.textContent = q.scenario;
+      } else {
+        scenarioBox.style.display = 'none';
+      }
+
+      promptEl.textContent = q.prompt;
+      interactiveArea.innerHTML = ``;
+
+      if (q.type === 'mcq' || q.type === 'scenario') {
+        renderMcqArea(q, interactiveArea, sub);
+      } else if (q.type === 'tf') {
+        renderTfArea(q, interactiveArea, sub);
+      } else if (q.type === 'blank') {
+        renderBlankArea(q, interactiveArea, sub);
+      } else if (q.type === 'matching') {
+        renderMatchingArea(q, interactiveArea, sub);
+      } else if (q.type === 'ordering') {
+        renderOrderingArea(q, interactiveArea, sub);
+      }
+
+      renderFeedbackArea(q, sub);
+
+      submitBtn.style.display = isLocked ? 'none' : 'inline-flex';
+      const stats = getScoreStats();
+      finishBtn.style.display = stats.answered === QUESTIONS.length ? 'inline-flex' : 'none';
+
+      prevBtn.disabled = appState.currentIndex === 0;
+      nextBtn.disabled = appState.currentIndex === QUESTIONS.length - 1;
+
+      renderIcons();
+    }
+
+    function renderMcqArea(q, container, sub) {
+      const letters = [`الف`, `ب`, `ج`, `د`];
+      const list = document.createElement('div');
+      list.className = `options-list`;
+      const selected = sub ? sub.userAnswer : appState.drafts[q.id];
+
+      q.options.forEach(function(optText, i) {
+        const btn = document.createElement('button');
+        btn.type = `button`;
+        btn.className = `option-btn`;
+        btn.disabled = Boolean(sub);
+
+        if (sub) {
+          if (i === q.correctIndex) btn.classList.add('is-correct-answer');
+          else if (i === sub.userAnswer && !sub.isCorrect) btn.classList.add('is-wrong-choice');
+        } else if (selected === i) {
+          btn.classList.add('is-selected');
+        }
+
+        const main = document.createElement('span');
+        main.className = `option-main`;
+        const badge = document.createElement('span');
+        badge.className = `option-badge`;
+        badge.textContent = letters[i];
+        const txt = document.createElement('span');
+        txt.textContent = optText;
+        main.appendChild(badge);
+        main.appendChild(txt);
+        btn.appendChild(main);
+
+        if (sub && i === q.correctIndex) {
+          const mark = document.createElement('span');
+          mark.setAttribute('aria-hidden', 'true');
+          mark.innerHTML = `<i data-lucide="check-circle-2"></i>`;
+          btn.appendChild(mark);
+        } else if (sub && i === sub.userAnswer && !sub.isCorrect) {
+          const mark = document.createElement('span');
+          mark.setAttribute('aria-hidden', 'true');
+          mark.innerHTML = `<i data-lucide="x-circle"></i>`;
+          btn.appendChild(mark);
+        }
+
+        btn.onclick = function() {
+          if (sub) return;
+          appState.drafts[q.id] = i;
+          persistState();
+          renderCurrentQuestion(false);
+        };
+        list.appendChild(btn);
+      });
+      container.appendChild(list);
+    }
+
+    function renderTfArea(q, container, sub) {
+      const grid = document.createElement('div');
+      grid.className = `tf-grid`;
+      const selected = sub ? sub.userAnswer : appState.drafts[q.id];
+      const choices = [
+        { val: true, label: `درست`, badge: `✓` },
+        { val: false, label: `نادرست`, badge: `✕` }
+      ];
+
+      choices.forEach(function(ch) {
+        const btn = document.createElement('button');
+        btn.type = `button`;
+        btn.className = `option-btn`;
+        btn.disabled = Boolean(sub);
+
+        if (sub) {
+          if (ch.val === q.correctBool) btn.classList.add('is-correct-answer');
+          else if (ch.val === sub.userAnswer && !sub.isCorrect) btn.classList.add('is-wrong-choice');
+        } else if (selected === ch.val) {
+          btn.classList.add('is-selected');
+        }
+
+        const main = document.createElement('span');
+        main.className = `option-main`;
+        const badge = document.createElement('span');
+        badge.className = `option-badge`;
+        badge.textContent = ch.badge;
+        const txt = document.createElement('span');
+        txt.textContent = ch.label;
+        main.appendChild(badge);
+        main.appendChild(txt);
+        btn.appendChild(main);
+
+        btn.onclick = function() {
+          if (sub) return;
+          appState.drafts[q.id] = ch.val;
+          persistState();
+          renderCurrentQuestion(false);
+        };
+        grid.appendChild(btn);
+      });
+      container.appendChild(grid);
+    }
+
+    function renderBlankArea(q, container, sub) {
+      const panel = document.createElement('div');
+      panel.className = `blank-panel`;
+
+      const lbl = document.createElement('label');
+      lbl.className = `field-label`;
+      lbl.textContent = `پاسخ جای خالی را بنویسید:`;
+
+      const input = document.createElement('input');
+      input.type = `text`;
+      input.className = `text-input blank-input`;
+      input.placeholder = `اینجا بنویسید…`;
+      input.value = sub ? sub.userAnswer : (appState.drafts[q.id] || ``);
+      input.disabled = Boolean(sub);
+
+      lbl.appendChild(input);
+      panel.appendChild(lbl);
+
+      const hint = document.createElement('span');
+      hint.className = `field-hint`;
+      hint.textContent = q.hint;
+      panel.appendChild(hint);
+
+      input.oninput = function() {
+        if (sub) return;
+        appState.drafts[q.id] = input.value;
+        persistState();
+      };
+
+      input.onkeydown = function(e) {
+        if (e.key === 'Enter' && !sub) {
+          e.preventDefault();
+          submitCurrentAnswer();
+        }
+      };
+
+      container.appendChild(panel);
+    }
+
+    function renderMatchingArea(q, container, sub) {
+      const pairMap = sub ? sub.userAnswer : (appState.drafts[q.id] || {});
+      if (!sub && !activeMatchingLeftId) {
+        const firstUnpaired = q.leftItems.find(function(item) { return !pairMap[item.id]; });
+        activeMatchingLeftId = firstUnpaired ? firstUnpaired.id : q.leftItems[0].id;
+      }
+
+      const instr = document.createElement('p');
+      instr.className = `matching-instruction`;
+      instr.innerHTML = sub
+        ? `نتیجه تطبیق دو ستونه ثبت و قفل شده است.`
+        : `ابتدا روی یک مورد از ستون راست کلیک کنید، سپس پاسخ متناظر آن را از ستون چپ انتخاب کنید (برای تغییر، کافی است مورد دیگری را انتخاب کنید).`;
+      container.appendChild(instr);
+
+      const grid = document.createElement('div');
+      grid.className = `matching-grid`;
+
+      const leftCol = document.createElement('div');
+      leftCol.className = `matching-col`;
+      const leftHead = document.createElement('div');
+      leftHead.className = `matching-col-title`;
+      leftHead.textContent = `ستون راست: موارد و مفاهیم`;
+      leftCol.appendChild(leftHead);
+
+      const rightCol = document.createElement('div');
+      rightCol.className = `matching-col`;
+      const rightHead = document.createElement('div');
+      rightHead.className = `matching-col-title`;
+      rightHead.textContent = `ستون چپ: پاسخ‌ها (نامرتب)`;
+      rightCol.appendChild(rightHead);
+
+      const rightById = {};
+      q.rightItems.forEach(function(r) { rightById[r.id] = r; });
+
+      q.leftItems.forEach(function(lItem, idx) {
+        const btn = document.createElement('button');
+        btn.type = `button`;
+        btn.className = `match-card`;
+        btn.disabled = Boolean(sub);
+
+        const chosenRightId = pairMap[lItem.id];
+        const chosenRight = chosenRightId ? rightById[chosenRightId] : null;
+
+        if (!sub) {
+          if (activeMatchingLeftId === lItem.id) btn.classList.add('is-active-left');
+          else if (chosenRight) btn.classList.add('is-paired');
+        } else {
+          const isItemOk = chosenRightId === q.correctMap[lItem.id];
+          btn.classList.add(isItemOk ? 'is-right-correct' : 'is-right-wrong');
+        }
+
+        const top = document.createElement('div');
+        top.className = `match-card-top`;
+        top.innerHTML = `<span>${toPersianDigits(idx + 1)}. ${lItem.text}</span>`;
+        btn.appendChild(top);
+
+        const tag = document.createElement('span');
+        tag.className = `match-pair-tag`;
+        if (chosenRight) {
+          tag.textContent = `اتصال به «${chosenRight.label}»: ${chosenRight.text}`;
+        } else {
+          tag.textContent = `انتخاب نشده`;
+        }
+        btn.appendChild(tag);
+
+        if (sub && chosenRightId !== q.correctMap[lItem.id]) {
+          const correctR = rightById[q.correctMap[lItem.id]];
+          const fixNote = document.createElement('span');
+          fixNote.style.fontSize = `var(--label-size)`;
+          fixNote.style.fontWeight = `700`;
+          fixNote.style.color = `var(--secondary)`;
+          fixNote.textContent = `پاسخ صحیح: «${correctR.label}» (${correctR.text})`;
+          btn.appendChild(fixNote);
+        }
+
+        btn.onclick = function() {
+          if (sub) return;
+          activeMatchingLeftId = lItem.id;
+          renderCurrentQuestion(false);
+        };
+        leftCol.appendChild(btn);
+      });
+
+      q.rightItems.forEach(function(rItem) {
+        const btn = document.createElement('button');
+        btn.type = `button`;
+        btn.className = `match-card`;
+        btn.disabled = Boolean(sub);
+
+        const pairedLeftIdx = q.leftItems.findIndex(function(l) { return pairMap[l.id] === rItem.id; });
+        if (pairedLeftIdx !== -1 && !sub) {
+          btn.classList.add('is-paired');
+        }
+
+        const top = document.createElement('div');
+        top.className = `match-card-top`;
+        top.innerHTML = `<span><strong>${rItem.label})</strong> ${rItem.text}</span>`;
+        btn.appendChild(top);
+
+        if (pairedLeftIdx !== -1) {
+          const tag = document.createElement('span');
+          tag.className = `match-pair-tag`;
+          tag.textContent = `متصل به مورد ${toPersianDigits(pairedLeftIdx + 1)}`;
+          btn.appendChild(tag);
+        }
+
+        btn.onclick = function() {
+          if (sub || !activeMatchingLeftId) return;
+          const map = Object.assign({}, appState.drafts[q.id] || {});
+          // Remove previous assignment of this right item so matching stays 1-to-1
+          Object.keys(map).forEach(function(k) {
+            if (map[k] === rItem.id) delete map[k];
+          });
+          map[activeMatchingLeftId] = rItem.id;
+          appState.drafts[q.id] = map;
+
+          const nextUnpaired = q.leftItems.find(function(item) { return !map[item.id]; });
+          if (nextUnpaired) activeMatchingLeftId = nextUnpaired.id;
+
+          persistState();
+          renderCurrentQuestion(false);
+        };
+        rightCol.appendChild(btn);
+      });
+
+      grid.appendChild(leftCol);
+      grid.appendChild(rightCol);
+      container.appendChild(grid);
+    }
+
+    function renderOrderingArea(q, container, sub) {
+      const orderIds = sub ? sub.userAnswer : (appState.drafts[q.id] || q.initialOrder.slice());
+      const stepById = {};
+      q.steps.forEach(function(s) { stepById[s.id] = s; });
+
+      const list = document.createElement('div');
+      list.className = `order-list`;
+
+      orderIds.forEach(function(stepId, idx) {
+        const stepObj = stepById[stepId];
+        const row = document.createElement('div');
+        row.className = `order-item`;
+
+        if (sub) {
+          const isPosOk = q.correctOrder[idx] === stepId;
+          row.classList.add(isPosOk ? 'is-correct-pos' : 'is-wrong-pos');
+        }
+
+        const content = document.createElement('div');
+        content.className = `order-content`;
+
+        const rank = document.createElement('span');
+        rank.className = `order-rank`;
+        rank.textContent = toPersianDigits(idx + 1);
+
+        const textWrap = document.createElement('div');
+        const txt = document.createElement('div');
+        txt.style.fontWeight = `600`;
+        txt.textContent = stepObj.text;
+        textWrap.appendChild(txt);
+
+        if (sub && q.correctOrder[idx] !== stepId) {
+          const truePos = q.correctOrder.indexOf(stepId) + 1;
+          const posHint = document.createElement('div');
+          posHint.style.fontSize = `var(--label-size)`;
+          posHint.style.color = `var(--secondary)`;
+          posHint.style.fontWeight = `700`;
+          posHint.textContent = `جایگاه صحیح این مرحله: رتبه ${toPersianDigits(truePos)}`;
+          textWrap.appendChild(posHint);
+        }
+
+        content.appendChild(rank);
+        content.appendChild(textWrap);
+        row.appendChild(content);
+
+        if (!sub) {
+          const controls = document.createElement('div');
+          controls.className = `order-controls`;
+
+          const upBtn = document.createElement('button');
+          upBtn.type = `button`;
+          upBtn.className = `icon-btn`;
+          upBtn.disabled = idx === 0;
+          upBtn.setAttribute('aria-label', `انتقال مرحله ${toPersianDigits(idx + 1)} به بالا`);
+          upBtn.innerHTML = `<i data-lucide="arrow-up"></i>`;
+          upBtn.onclick = function() {
+            const arr = orderIds.slice();
+            const tmp = arr[idx - 1];
+            arr[idx - 1] = arr[idx];
+            arr[idx] = tmp;
+            appState.drafts[q.id] = arr;
+            persistState();
+            renderCurrentQuestion(false);
+          };
+
+          const downBtn = document.createElement('button');
+          downBtn.type = `button`;
+          downBtn.className = `icon-btn`;
+          downBtn.disabled = idx === orderIds.length - 1;
+          downBtn.setAttribute('aria-label', `انتقال مرحله ${toPersianDigits(idx + 1)} به پایین`);
+          downBtn.innerHTML = `<i data-lucide="arrow-down"></i>`;
+          downBtn.onclick = function() {
+            const arr = orderIds.slice();
+            const tmp = arr[idx + 1];
+            arr[idx + 1] = arr[idx];
+            arr[idx] = tmp;
+            appState.drafts[q.id] = arr;
+            persistState();
+            renderCurrentQuestion(false);
+          };
+
+          controls.appendChild(upBtn);
+          controls.appendChild(downBtn);
+          row.appendChild(controls);
+        }
+
+        list.appendChild(row);
+      });
+
+      container.appendChild(list);
+    }
+
+    /* ======================================================================
+       Grading, Locking & Feedback
+       ====================================================================== */
+    function getCorrectAnswerLabel(q) {
+      if (q.type === 'mcq' || q.type === 'scenario') {
+        const letters = [`الف`, `ب`, `ج`, `د`];
+        return `گزینه ${letters[q.correctIndex]}: ${q.options[q.correctIndex]}`;
+      }
+      if (q.type === 'tf') {
+        return q.correctBool ? `درست` : `نادرست`;
+      }
+      if (q.type === 'blank') {
+        return q.displayAnswer;
+      }
+      if (q.type === 'matching') {
+        const rightById = {};
+        q.rightItems.forEach(function(r) { rightById[r.id] = r; });
+        return q.leftItems.map(function(l, idx) {
+          const r = rightById[q.correctMap[l.id]];
+          return `${toPersianDigits(idx + 1)}→«${r.label}»`;
+        }).join(` ، `);
+      }
+      if (q.type === 'ordering') {
+        const stepById = {};
+        q.steps.forEach(function(s) { stepById[s.id] = s; });
+        return q.correctOrder.map(function(id, idx) {
+          return `${toPersianDigits(idx + 1)}) ${stepById[id].text}`;
+        }).join(` ← `);
+      }
+      return ``;
+    }
+
+    async function submitCurrentAnswer() {
+      const q = QUESTIONS[appState.currentIndex];
+      if (appState.submissions[q.id]) return;
+
+      const warnBox = document.getElementById('q-input-warning');
+      const warnText = document.getElementById('q-input-warning-text');
+      if (!warnBox || !warnText) return;
+
+      let userAnswer = appState.drafts[q.id];
+      let isCorrect = false;
+
+      if (q.type === 'mcq' || q.type === 'scenario') {
+        if (userAnswer === undefined || userAnswer === null) {
+          warnText.textContent = `لطفاً یکی از گزینه‌ها را انتخاب کنید و سپس دکمه ثبت پاسخ را بزنید.`;
+          warnBox.classList.add('visible');
+          return;
+        }
+        isCorrect = userAnswer === q.correctIndex;
+      } else if (q.type === 'tf') {
+        if (typeof userAnswer !== 'boolean') {
+          warnText.textContent = `لطفاً گزینه «درست» یا «نادرست» را انتخاب کنید.`;
+          warnBox.classList.add('visible');
+          return;
+        }
+        isCorrect = userAnswer === q.correctBool;
+      } else if (q.type === 'blank') {
+        const cleaned = normalizeText(userAnswer);
+        if (!cleaned) {
+          warnText.textContent = `لطفاً پاسخ جای خالی را در کادر مربوطه تایپ کنید.`;
+          warnBox.classList.add('visible');
+          return;
+        }
+        userAnswer = String(userAnswer).trim();
+        isCorrect = q.acceptedAnswers.some(function(ans) {
+          return normalizeText(ans) === cleaned;
+        });
+      } else if (q.type === 'matching') {
+        const map = userAnswer || {};
+        if (Object.keys(map).length < q.leftItems.length) {
+          warnText.textContent = `لطفاً هر ${toPersianDigits(q.leftItems.length)} مورد ستون راست را به پاسخ متناظر در ستون چپ متصل کنید.`;
+          warnBox.classList.add('visible');
+          return;
+        }
+        userAnswer = Object.assign({}, map);
+        isCorrect = q.leftItems.every(function(l) {
+          return map[l.id] === q.correctMap[l.id];
+        });
+      } else if (q.type === 'ordering') {
+        const arr = userAnswer || q.initialOrder.slice();
+        userAnswer = arr.slice();
+        isCorrect = q.correctOrder.every(function(id, idx) {
+          return arr[idx] === id;
+        });
+      }
+
+      warnBox.classList.remove('visible');
+
+      appState.submissions[q.id] = {
+        userAnswer: userAnswer,
+        isCorrect: isCorrect,
+        submittedAt: Date.now()
+      };
+
+      const stats = getScoreStats();
+      if (stats.answered === QUESTIONS.length && !appState.completedAt) {
+        appState.completedAt = new Date().toLocaleDateString('fa-IR');
+      }
+
+      await persistState();
+      renderHudMetrics();
+      renderQuestionMap();
+      renderCurrentQuestion(false);
+    }
+
+    function renderFeedbackArea(q, sub) {
+      const box = document.getElementById('feedback-box');
+      const title = document.getElementById('feedback-title');
+      const correctEl = document.getElementById('feedback-correct-answer');
+      const expEl = document.getElementById('feedback-explanation');
+      if (!box || !title || !correctEl || !expEl) return;
+
+      if (!sub) {
+        box.classList.remove('visible');
+        return;
+      }
+
+      box.setAttribute('data-result', sub.isCorrect ? 'ok' : 'wrong');
+      if (sub.isCorrect) {
+        title.innerHTML = `<span aria-hidden="true"><i data-lucide="check-circle-2"></i></span><span>آفرین! پاسخ شما صحیح است (+۱ نمره)</span>`;
+      } else {
+        title.innerHTML = `<span aria-hidden="true"><i data-lucide="x-circle"></i></span><span>پاسخ ثبت شد (۰ نمره) — نکته صحیح را مرور کنید</span>`;
+      }
+
+      const stats = getScoreStats();
+      const extraDoneNote = stats.answered === QUESTIONS.length ? ` — تمام ۲۰ سؤال تکمیل شد! می‌توانید کارنامه نهایی را مشاهده کنید.` : ``;
+      correctEl.textContent = `پاسخ صحیح: ${getCorrectAnswerLabel(q)}${extraDoneNote}`;
+      expEl.textContent = `توضیح آموزشی: ${q.explanation}`;
+      box.classList.add('visible');
+    }
+
+    /* ======================================================================
+       Final Report Card & Diagnostic Analysis
+       ====================================================================== */
+    function getPerformanceTier(totalScore) {
+      if (totalScore >= 18) {
+        return {
+          label: `عالی`,
+          status: `ok`,
+          message: `درخشش فوق‌العاده! تسلط شما بر اصول بهداشت مواد غذایی و پیشگیری از بیماری‌های غیرواگیر در سطح عالی است و آماده کسب نمره کامل در امتحان نهایی هستید.`
+        };
+      }
+      if (totalScore >= 16) {
+        return {
+          label: `بسیار خوب`,
+          status: `ok`,
+          message: `عملکرد بسیار خوب! بخش عمده مفاهیم کلیدی را به‌درستی آموخته‌اید. با مرور کوتاه نکات دشوارتر، به‌راحتی به سطح عالی می‌رسید.`
+        };
+      }
+      if (totalScore >= 14) {
+        return {
+          label: `خوب`,
+          status: `info`,
+          message: `عملکرد خوب و قابل تحسین! پایه علمی شما محکم است؛ مرور جدول مراجع درسی و سناریوهای تحلیلی سرعت و دقت شما را دوچندان می‌کند.`
+        };
+      }
+      if (totalScore >= 10) {
+        return {
+          label: `قابل قبول`,
+          status: `warn`,
+          message: `تلاش شما ارزشمند است و به حد نصاب قبولی رسیده‌اید. پیشنهاد می‌شود نکات اشتباه ثبت‌شده در کارنامه را یک‌بار با دقت مرور کرده و دوباره تمرین کنید.`
+        };
+      }
+      return {
+        label: `نیازمند تلاش`,
+        status: `alert`,
+        message: `ناامید نشوید! هر آزمون فرصتی برای کشف نکته‌های نادیده است. دروس ۵ و ۶ را با تمرکز بر نکات آموزشی همین کارنامه مطالعه کرده و مأموریت را دوباره تجربه کنید.`
+      };
+    }
+
+    async function openReportCard() {
+      const stats = getScoreStats();
+      if (stats.answered < QUESTIONS.length) return;
+
+      appState.screen = `report`;
+      if (!appState.completedAt) {
+        appState.completedAt = new Date().toLocaleDateString('fa-IR');
+      }
+      await persistState();
+
+      populateReportCard(stats);
+      switchScreen('report');
+      renderIcons();
+    }
+
+    function populateReportCard(stats) {
+      const fn = document.getElementById('rep-fullname');
+      const cl = document.getElementById('rep-class');
+      const sc = document.getElementById('rep-school');
+      const dt = document.getElementById('rep-date');
+      const badge = document.getElementById('rep-level-badge');
+
+      const totalCard = document.getElementById('kpi-total-card');
+      const l5Card = document.getElementById('kpi-l5-card');
+      const l6Card = document.getElementById('kpi-l6-card');
+      const totalVal = document.getElementById('rep-total-score');
+      const totalPct = document.getElementById('rep-total-percent');
+      const l5Val = document.getElementById('rep-l5-score');
+      const l5Cap = document.getElementById('rep-l5-caption');
+      const l6Val = document.getElementById('rep-l6-score');
+      const l6Cap = document.getElementById('rep-l6-caption');
+
+      const strList = document.getElementById('rep-strengths-list');
+      const weakList = document.getElementById('rep-weaknesses-list');
+      const encHead = document.getElementById('rep-encourage-heading');
+      const encBody = document.getElementById('rep-encourage-body');
+      const tbody = document.getElementById('rep-review-tbody');
+
+      if (!fn || !cl || !sc || !dt || !badge || !totalCard || !l5Card || !l6Card || !totalVal || !totalPct || !l5Val || !l5Cap || !l6Val || !l6Cap || !strList || !weakList || !encHead || !encBody || !tbody) return;
+
+      const percent = Math.round((stats.total / QUESTIONS.length) * 100);
+      const tier = getPerformanceTier(stats.total);
+
+      fn.textContent = `نام و نام خانوادگی: ${appState.student.fullName}`;
+      cl.textContent = `پایه و کلاس: ${appState.student.gradeClass}`;
+      sc.textContent = `مدرسه: ${appState.student.school}`;
+      dt.textContent = `تاریخ ثبت: ${appState.completedAt || new Date().toLocaleDateString('fa-IR')}`;
+
+      badge.textContent = `سطح عملکرد: ${tier.label}`;
+      badge.setAttribute('data-status', tier.status);
+
+      totalCard.setAttribute('data-status', tier.status);
+      totalVal.textContent = `${toPersianDigits(stats.total)} از ۲۰`;
+      totalPct.textContent = `درصد موفقیت: ${toPersianDigits(percent)}٪ (${tier.label})`;
+
+      l5Card.setAttribute('data-status', stats.lesson5 >= 8 ? 'ok' : (stats.lesson5 >= 5 ? 'warn' : 'alert'));
+      l5Val.textContent = `${toPersianDigits(stats.lesson5)} از ۱۰`;
+      l5Cap.textContent = `درصد تسلط در درس ۵: ${toPersianDigits(stats.lesson5 * 10)}٪`;
+
+      l6Card.setAttribute('data-status', stats.lesson6 >= 8 ? 'ok' : (stats.lesson6 >= 5 ? 'warn' : 'alert'));
+      l6Val.textContent = `${toPersianDigits(stats.lesson6)} از ۱۰`;
+      l6Cap.textContent = `درصد تسلط در درس ۶: ${toPersianDigits(stats.lesson6 * 10)}٪`;
+
+      renderReportChart(stats);
+
+      const strengths = [];
+      const weaknesses = [];
+      QUESTIONS.forEach(function(q) {
+        const sub = appState.submissions[q.id];
+        if (sub && sub.isCorrect) {
+          strengths.push(`درس ${toPersianDigits(q.lesson)} — ${q.topic}`);
+        } else {
+          weaknesses.push(`درس ${toPersianDigits(q.lesson)} — ${q.topic} (پاسخ صحیح: ${getCorrectAnswerLabel(q)})`);
+        }
+      });
+
+      strList.innerHTML = ``;
+      if (strengths.length === 0) {
+        const li = document.createElement('li');
+        li.textContent = `نیاز به مرور مجدد مباحث پایه هر دو درس برای تثبیت نقاط قوت.`;
+        strList.appendChild(li);
+      } else {
+        strengths.slice(0, 6).forEach(function(item) {
+          const li = document.createElement('li');
+          li.textContent = item;
+          strList.appendChild(li);
+        });
+        if (strengths.length > 6) {
+          const li = document.createElement('li');
+          li.textContent = `و ${toPersianDigits(strengths.length - 6)} مبحث موفق دیگر در دروس ۵ و ۶.`;
+          strList.appendChild(li);
+        }
+      }
+
+      weakList.innerHTML = ``;
+      if (weaknesses.length === 0) {
+        const li = document.createElement('li');
+        li.textContent = `هیچ نقطه ضعفی ثبت نشد! به تمام ۲۰ سؤال پاسخ کاملاً صحیح دادید.`;
+        weakList.appendChild(li);
+      } else {
+        weaknesses.forEach(function(item) {
+          const li = document.createElement('li');
+          li.textContent = item;
+          weakList.appendChild(li);
+        });
+      }
+
+      encHead.textContent = `${appState.student.fullName} عزیز — سطح عملکرد: ${tier.label}`;
+      encBody.textContent = tier.message;
+
+      tbody.innerHTML = ``;
+      QUESTIONS.forEach(function(q, idx) {
+        const sub = appState.submissions[q.id];
+        const tr = document.createElement('tr');
+
+        const tdNum = document.createElement('td');
+        tdNum.textContent = toPersianDigits(idx + 1);
+
+        const tdTopic = document.createElement('td');
+        tdTopic.textContent = `درس ${toPersianDigits(q.lesson)}: ${q.topic}`;
+
+        const tdType = document.createElement('td');
+        tdType.textContent = `${q.typeLabel} (${q.difficulty})`;
+
+        const tdStat = document.createElement('td');
+        const chip = document.createElement('span');
+        chip.className = `chip`;
+        if (sub && sub.isCorrect) {
+          chip.textContent = `صحیح (+۱)`;
+        } else {
+          chip.setAttribute('data-status', 'alert');
+          chip.textContent = `نادرست (۰)`;
+        }
+        tdStat.appendChild(chip);
+
+        const tdAns = document.createElement('td');
+        tdAns.textContent = getCorrectAnswerLabel(q);
+
+        tr.appendChild(tdNum);
+        tr.appendChild(tdTopic);
+        tr.appendChild(tdType);
+        tr.appendChild(tdStat);
+        tr.appendChild(tdAns);
+        tbody.appendChild(tr);
+      });
+    }
+
+    function renderReportChart(stats) {
+      const wrap = document.getElementById('report-chart-wrap');
+      if (!wrap) return;
+
+      const diffBuckets = { 'آسان': [0, 0], 'متوسط': [0, 0], 'دشوار': [0, 0] };
+      QUESTIONS.forEach(function(q) {
+        diffBuckets[q.difficulty][1] += 1;
+        if (appState.submissions[q.id] && appState.submissions[q.id].isCorrect) {
+          diffBuckets[q.difficulty][0] += 1;
+        }
+      });
+
+      const rows = [
+        { label: `درس ۵: ایمنی مواد غذایی`, pct: Math.round((stats.lesson5 / 10) * 100), color: `var(--data-1)` },
+        { label: `درس ۶: بیماری‌های غیرواگیر`, pct: Math.round((stats.lesson6 / 10) * 100), color: `var(--data-2)` },
+        { label: `سؤالات آسان`, pct: Math.round((diffBuckets['آسان'][0] / diffBuckets['آسان'][1]) * 100), color: `var(--data-1)` },
+        { label: `سؤالات متوسط`, pct: Math.round((diffBuckets['متوسط'][0] / diffBuckets['متوسط'][1]) * 100), color: `var(--data-3)` },
+        { label: `سؤالات دشوار`, pct: Math.round((diffBuckets['دشوار'][0] / diffBuckets['دشوار'][1]) * 100), color: `var(--data-4)` }
+      ];
+
+      // Build clean responsive RTL-friendly SVG bar chart with Vitals Target Range Band (75% - 100%)
+      const svgW = 720;
+      const rowH = 44;
+      const padTop = 30;
+      const svgH = padTop + rows.length * rowH + 20;
+      const barStartX = 24;
+      const barMaxW = 410;
+      const labelX = 706;
+
+      let svgContent = `<svg viewBox="0 0 ${svgW} ${svgH}" width="100%" direction="ltr" role="img" aria-label="نمودار درصد تسلط در دروس و سطوح دشواری">`;
+      // Target range band (75% to 100%)
+      const bandX = barStartX + barMaxW * 0.75;
+      const bandW = barMaxW * 0.25;
+      svgContent += `<rect x="${bandX}" y="${padTop - 8}" width="${bandW}" height="${rows.length * rowH + 8}" fill="var(--tertiary)" fill-opacity="0.13" rx="4"/>`;
+      svgContent += `<text x="${bandX + bandW / 2}" y="14" text-anchor="middle" direction="rtl" font-size="11" font-weight="700" fill="var(--secondary)">باند هدف تسلط (۷۵٪–۱۰۰٪)</text>`;
+      svgContent += `<line x1="${bandX}" y1="${padTop - 8}" x2="${bandX}" y2="${padTop + rows.length * rowH}" stroke="var(--outline)" stroke-dasharray="4 4" stroke-width="1"/>`;
+
+      rows.forEach(function(r, i) {
+        const y = padTop + i * rowH;
+        const barW = Math.max(4, (r.pct / 100) * barMaxW);
+        svgContent += `<line x1="${barStartX}" y1="${y + 34}" x2="${barStartX + barMaxW}" y2="${y + 34}" stroke="var(--outline-variant)" stroke-width="1"/>`;
+        svgContent += `<rect x="${barStartX}" y="${y + 8}" width="${barMaxW}" height="18" rx="4" fill="var(--surface-container-low)"/>`;
+        svgContent += `<rect x="${barStartX}" y="${y + 8}" width="${barW}" height="18" rx="4" fill="${r.color}"/>`;
+        svgContent += `<circle cx="${barStartX + barW}" cy="${y + 17}" r="4.5" fill="${r.color}"/>`;
+        svgContent += `<text x="${barStartX + barMaxW + 12}" y="${y + 21}" text-anchor="start" direction="rtl" font-size="13" font-weight="800" fill="var(--on-surface)">${toPersianDigits(r.pct)}٪</text>`;
+        svgContent += `<text x="${labelX}" y="${y + 21}" text-anchor="end" direction="rtl" font-size="13" font-weight="600" fill="var(--on-surface)">${r.label}</text>`;
+      });
+
+      svgContent += `</svg>`;
+      wrap.innerHTML = svgContent;
+    }
+
+    function returnToQuizReview() {
+      switchScreen('quiz');
+      renderQuizShell();
+    }
+
+    function printReportCard() {
+      window.print();
+    }
+
+    async function handleResetMission(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.innerHTML = `<span aria-hidden="true"><i data-lucide="alert-circle"></i></span><span>برای تأیید شروع مجدد دوباره کلیک کنید</span>`;
+        renderIcons();
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.innerHTML = `<span aria-hidden="true"><i data-lucide="rotate-ccw"></i></span><span>شروع مأموریت جدید</span>`;
+      await clearAndStartFresh();
+      switchScreen('register');
+      renderIcons();
+    }
+
+    window.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مأموریت زیست‌شناسی | فصل چهارم گفتار اول</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6fb;color:#17233b;font-family:Tahoma,Arial,sans-serif;line-height:1.9}
+main{max-width:850px;margin:24px auto;padding:18px}.panel{background:white;border-radius:18px;padding:24px;box-shadow:0 8px 30px #15254a12}
+h1{font-size:24px;color:#963c70;margin:0 0 8px}.sub{color:#667085}.top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+input{font:inherit;padding:12px;border:1px solid #cbd5e1;border-radius:10px;width:100%;margin:8px 0 16px}
+button{font:inherit;border:0;border-radius:10px;padding:11px 20px;background:#963c70;color:white;cursor:pointer;margin:5px}
+button.secondary{background:#e8edf5;color:#26344d}button:disabled{opacity:.45;cursor:not-allowed}
+.progress{height:9px;background:#e8edf5;border-radius:20px;overflow:hidden;margin:16px 0}.bar{height:100%;background:#963c70;width:0}
+.q{font-size:19px;font-weight:bold;margin:16px 0}.opt{display:block;padding:11px;border:1px solid #dce2eb;border-radius:10px;margin:9px 0;cursor:pointer}.opt:has(input:checked){border-color:#963c70;background:#fff6fa}.opt input{width:auto;margin:0 8px 0 0}
+#quiz,#result{display:none}.muted{color:#667085;font-size:13px}.score{font-size:32px;color:#963c70;font-weight:bold}.review{border-top:1px solid #e5e7eb;padding:10px 0}
+@media print{button,.muted.no-print{display:none!important}body{background:white}.panel{box-shadow:none}}
+</style></head>
+<body><main>
+<section class="panel" id="start">
+<h1>مأموریت زیست‌شناسی؛ چالش قلب</h1>
+<div class="sub">زیست‌شناسی دهم | فصل چهارم: گردش مواد در بدن | گفتار اول: قلب</div>
+<p>آزمون ۲۰ سؤالی · نمره از ۲۰ · طراح: رویا اصانلو</p>
+<label for="student">نام و نام خانوادگی دانش‌آموز</label>
+<input id="student" autocomplete="name" placeholder="نام خود را وارد کنید">
+<button onclick="begin()">شروع آزمون</button>
+<p class="muted">پس از پایان، کارنامه نمایش داده می‌شود و می‌توانید آن را چاپ کنید.</p>
+</section>
+<section class="panel" id="quiz">
+<div class="top"><b id="counter"></b><span id="studentLabel"></span></div>
+<div class="progress"><div class="bar" id="bar"></div></div>
+<div class="q" id="question"></div><div id="options"></div>
+<div class="top"><button class="secondary" id="prev" onclick="move(-1)">قبلی</button><button id="next" onclick="move(1)">بعدی</button></div>
+</section>
+<section class="panel" id="result">
+<h1>کارنامه آزمون</h1><p id="who"></p><div class="score" id="score"></div><p id="percent"></p>
+<div id="review"></div>
+<button onclick="window.print()">چاپ کارنامه</button>
+<button class="secondary" onclick="location.reload()">آزمون دوباره</button>
+<p class="muted">توجه: این نسخه نمره را در همین صفحه محاسبه می‌کند؛ هنوز به جدول گوگل متصل نیست و نمره‌ها را خودکار برای دبیر ارسال نمی‌کند.</p>
+</section></main>
+<script>
+const qs=[
+["کدام گزینه مسیر درست گردش خون عمومی را نشان می‌دهد؟",["بطن چپ ← سرخرگ آئورت ← اندام‌ها ← سیاهرگ‌های بزرگ ← دهلیز راست","بطن راست ← سرخرگ آئورت ← شش‌ها ← دهلیز چپ","دهلیز چپ ← سیاهرگ‌ها ← اندام‌ها ← بطن راست","بطن چپ ← سرخرگ ششی ← شش‌ها ← دهلیز راست"],0,"خون از بطن چپ وارد آئورت و سپس اندام‌ها می‌شود و از راه سیاهرگ‌های بزرگ به دهلیز راست بازمی‌گردد."],
+["کدام رگ، خون را از بطن راست به شش‌ها می‌برد؟",["سرخرگ آئورت","سرخرگ ششی","سیاهرگ‌های ششی","بزرگ‌سیاهرگ زیرین"],1,"سرخرگ ششی خون را از بطن راست به شش‌ها می‌برد."],
+["دریچه دولختی در کدام محل قرار دارد؟",["بین دهلیز راست و بطن راست","بین بطن راست و سرخرگ ششی","بین دهلیز چپ و بطن چپ","ابتدای سرخرگ آئورت"],2,"دریچه دولختی یا میترال بین دهلیز چپ و بطن چپ است."],
+["دریچه سه‌لختی از بازگشت خون به کدام بخش جلوگیری می‌کند؟",["دهلیز راست","دهلیز چپ","بطن چپ","سرخرگ آئورت"],0,"دریچه سه‌لختی بین دهلیز راست و بطن راست قرار دارد."],
+["دریچه‌های سینی در کجا قرار دارند؟",["بین دهلیزها و بطن‌ها","ابتدای آئورت و سرخرگ ششی","ورودی سیاهرگ‌های اجوف","بین دو دهلیز"],1,"دریچه‌های سینی در ابتدای آئورت و سرخرگ ششی قرار دارند."],
+["کدام لایه دیواره قلب، ماهیچه‌ای است؟",["درون‌شامه","میان‌شامه","برون‌شامه","پیراشامه"],1,"میان‌شامه لایه ماهیچه‌ای دیواره قلب است."],
+["ضخامت دیواره کدام حفره قلب بیشتر است؟",["دهلیز راست","دهلیز چپ","بطن راست","بطن چپ"],3,"بطن چپ برای فرستادن خون به گردش عمومی فشار بیشتری تولید می‌کند و دیواره ضخیم‌تری دارد."],
+["وظیفه اصلی رگ‌های تاجی چیست؟",["انتقال خون از قلب به شش‌ها","تأمین اکسیژن و مواد غذایی ماهیچه قلب","بازگرداندن خون از اندام‌ها","تنظیم ضربان با پیام عصبی"],1,"رگ‌های تاجی خون‌رسانی به ماهیچه قلب را انجام می‌دهند."],
+["کدام عبارت درباره ماهیچه قلب درست است؟",["سلول‌ها جدا از هم‌اند و اتصال ندارند","سلول‌ها به کمک صفحات بینابینی به هم متصل‌اند","ماهیچه قلب فاقد میتوکندری است","انقباض آن کاملاً ارادی است"],1,"صفحات بینابینی سلول‌های ماهیچه قلب را به هم متصل می‌کنند."],
+["شبکه هادی قلب چه نقشی دارد؟",["ساخت گلبول قرمز","ایجاد و هدایت پیام الکتریکی برای انقباض قلب","تصفیه خون","تولید هورمون گوارشی"],1,"شبکه هادی پیام‌های الکتریکی لازم برای هماهنگی انقباض قلب را ایجاد و هدایت می‌کند."],
+["گره پیشاهنگ در کدام بخش قرار دارد؟",["دیواره دهلیز راست","دیواره بطن چپ","دیواره بطن راست","دیواره دهلیز چپ"],0,"گره پیشاهنگ در دیواره دهلیز راست قرار دارد."],
+["در چرخه قلبی، سیستول به چه معناست؟",["استراحت","انقباض","پر شدن غیرفعال","بسته‌شدن همه رگ‌ها"],1,"سیستول مرحله انقباض است."],
+["در دیاستول عمومی چه رخ می‌دهد؟",["دهلیزها و بطن‌ها در حال استراحت‌اند","فقط بطن‌ها منقبض‌اند","فقط دهلیزها منقبض‌اند","خون از قلب خارج می‌شود"],0,"در استراحت عمومی، دهلیزها و بطن‌ها در حالت استراحت‌اند."],
+["در کدام مرحله خون از دهلیزها به بطن‌ها رانده می‌شود؟",["انقباض دهلیزی","انقباض بطنی","استراحت عمومی","خروج خون از آئورت"],0,"با انقباض دهلیزها، خون به بطن‌ها رانده می‌شود."],
+["کدام موج نوار قلب با فعالیت الکتریکی دهلیزها ارتباط دارد؟",["P","QRS","T","هیچ‌کدام"],0,"موج P نشان‌دهنده فعالیت الکتریکی دهلیزهاست."],
+["مجموعه QRS در نوار قلب نشان‌دهنده چیست؟",["فعالیت الکتریکی دهلیزها","فعالیت الکتریکی بطن‌ها","استراحت کامل قلب","بسته‌شدن دریچه‌های سینی"],1,"مجموعه QRS با فعالیت الکتریکی بطن‌ها ارتباط دارد."],
+["موج T در نوار قلب با کدام رویداد ارتباط دارد؟",["بازگشت بطن‌ها به حالت الکتریکی استراحت","انقباض دهلیزها","بازشدن دریچه سه‌لختی","ورود خون به دهلیز راست"],0,"موج T نشان‌دهنده بازگشت بطن‌ها به حالت الکتریکی استراحت است."],
+["اگر تعداد ضربان قلب ۷۵ بار در دقیقه باشد، مدت هر چرخه قلبی تقریباً چقدر است؟",["۰٫۵ ثانیه","۰٫۸ ثانیه","۱٫۲ ثانیه","۲ ثانیه"],1,"مدت چرخه برابر ۶۰ تقسیم بر ۷۵، یعنی حدود ۰٫۸ ثانیه است."],
+["اگر حجم ضربه‌ای ۷۰ میلی‌لیتر و ضربان قلب ۷۵ بار در دقیقه باشد، برون‌ده قلبی در دقیقه چقدر است؟",["۵۲۵ میلی‌لیتر","۵۲۵۰ میلی‌لیتر","۷۵۰۰ میلی‌لیتر","۱۴۵ میلی‌لیتر"],1,"برون‌ده قلبی = حجم ضربه‌ای × تعداد ضربان؛ ۷۰×۷۵=۵۲۵۰ میلی‌لیتر در دقیقه."],
+["کدام گزینه درباره دریچه‌های قلب درست است؟",["همه دریچه‌ها با انقباض ماهیچه‌ای باز می‌شوند","دریچه‌ها با اختلاف فشار خون باز و بسته می‌شوند","دریچه‌ها فقط در دهلیزها هستند","دریچه‌ها مانع ورود خون به قلب می‌شوند"],1,"باز و بسته شدن دریچه‌ها به اختلاف فشار دو سوی آن‌ها وابسته است."]
+];
+let idx=0,answers=Array(qs.length).fill(null),name="";
+function begin(){name=document.getElementById('student').value.trim();if(!name){alert('لطفاً نام و نام خانوادگی را وارد کنید.');return;}document.getElementById('start').style.display='none';document.getElementById('quiz').style.display='block';document.getElementById('studentLabel').textContent=name;render();}
+function render(){let q=qs[idx];document.getElementById('counter').textContent=`سؤال ${idx+1} از ${qs.length}`;document.getElementById('bar').style.width=((idx+1)/qs.length*100)+'%';document.getElementById('question').textContent=q[0];document.getElementById('options').innerHTML=q[1].map((o,i)=>`<label class="opt"><input type="radio" name="answer" value="${i}" ${answers[idx]===i?'checked':''}> ${o}</label>`).join('');document.querySelectorAll('input[name=answer]').forEach(x=>x.addEventListener('change',()=>answers[idx]=Number(x.value)));document.getElementById('prev').disabled=idx===0;document.getElementById('next').textContent=idx===qs.length-1?'پایان و مشاهده کارنامه':'بعدی';}
+function move(d){if(d===1&&idx===qs.length-1){finish();return;}idx=Math.max(0,Math.min(qs.length-1,idx+d));render();}
+function finish(){let correct=0;qs.forEach((q,i)=>{if(answers[i]===q[2])correct++;});document.getElementById('quiz').style.display='none';document.getElementById('result').style.display='block';document.getElementById('who').textContent='نام دانش‌آموز: '+name;document.getElementById('score').textContent=correct+' از ۲۰';document.getElementById('percent').textContent='درصد موفقیت: '+Math.round(correct/20*100)+'٪';document.getElementById('review').innerHTML=qs.map((q,i)=>`<div class="review"><b>${i+1}. ${q[0]}</b><div>پاسخ شما: ${answers[i]===null?'بدون پاسخ':q[1][answers[i]]}</div><div style="color:${answers[i]===q[2]?'#16834a':'#b42318'}">پاسخ درست: ${q[1][q[2]]}</div><div class="muted">${q[3]}</div></div>`).join('');}
+</script></body></html>
